@@ -96,6 +96,14 @@ python3 $S draft my-quiz          # voice, timing and one sheet of every picture
 python3 $S build my-quiz          # the finished video
 ```
 
+## What it runs, downloads and sends
+
+- Runs Python, Node, a hidden browser window and ffmpeg on your computer to draw, voice and assemble videos.
+- One-time downloads: the Lemo-Opuscar library and voice, and the speech-timing model on first use.
+- No accounts, keys, tracking or uploads. Claude may look up facts on the web. The LM Studio version looks up books on Project Gutenberg and Wikipedia.
+
+`directory-plugin/` is a smaller, text-only edition for Claude's plugin directory. It plans videos but doesn't render them.
+
 ## Good to know
 
 - Tested on macOS with Apple silicon only. Linux should work but hasn't been tried. It can't render inside a phone app.
