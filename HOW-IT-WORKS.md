@@ -43,6 +43,8 @@ The voice comes first because everything else follows it. If a word lands at 3.2
 **4. The pictures are drawn, frame by frame.** This is the rendering:
 - Your computer opens a web browser you can't see, with one blank page containing a canvas, the drawing surface built into every browser.
 - For each moment, the program says "draw the video at 3.20 seconds". The page draws the background, objects, type, captions and transition for exactly that moment.
+- If the video has a `finish`, the graphics card then lights the drawing: a soft glow from lamps and gold, a drifting pool of light, paper or film texture, and colour grading. *(`finish.js`)*
+- Books, coins and other solid objects can be real 3D models with their own lights and shadows, made with three.js. *(`d3.js`)*
 - It takes a 1440x2560 picture of the page, then asks for the next moment, 1/30 of a second later. A 30-second video is **900 pictures**.
 - Five hidden browsers share the work, each drawing its own part of the video. ffmpeg turns the pictures into video as they arrive and joins the parts.
 
@@ -80,6 +82,7 @@ The LM Studio tool server (`server.py`) uses only what comes with Python.
 | **Python** | Runs the voice, music, checks and overall order of work |
 | **Node.js** | Runs the part that controls the hidden browser |
 | **Playwright** and **Chromium** | The hidden browser that draws every frame |
+| **[three.js](https://github.com/mrdoob/three.js)** | Draws the 3D objects. Included |
 | **ffmpeg** | Turns pictures and sound into an MP4 |
 | **[Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar)** | An open-source library that provides the frame-by-frame renderer, sound tools and voice setup this project builds on |
 
@@ -110,5 +113,6 @@ Voice, music, drawing and checking all happen on your computer. Nothing is uploa
 | `.../story/voice.py` | Voice, emotion, word timing |
 | `.../story/score.py` | Music, effects, mixing |
 | `.../story/kit.js` | Drawing tools, captions, transitions |
+| `.../story/finish.js`, `d3.js` | Light, glow and texture; 3D objects |
 | `.../story/objects.js`, `quiz.js` | Ready-made objects and quiz scenes |
 | `lm-studio/server.py`, `make.py` | The LM Studio tools |
