@@ -7,3 +7,5 @@ Tested on macOS with Apple silicon. Linux should work but is untested. It needs 
 4. Go straight on to the video they asked for.
 
 `setup.sh --check` lists what is missing and changes nothing. To keep the library somewhere else, set `LIB` to that folder for every command.
+
+Optional, for emotion in the voice: `~/lemo-opuscar/.venv/bin/python -m pip install praat-parselmouth` (or `uv pip install --python ~/lemo-opuscar/.venv/bin/python praat-parselmouth`). Without it, `feel` only raises or lowers the line.

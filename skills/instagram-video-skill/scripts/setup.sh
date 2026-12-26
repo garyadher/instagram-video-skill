@@ -22,6 +22,7 @@ if [ -n "$CHECK" ]; then
   [ -z "$need$tools" ] || echo "MISSING programs:$need$tools"
   { [ -x "$PY" ] && [ -f "$LIB/core/tts/kokoro-v1.0.onnx" ]; } || echo "MISSING drawing library and voice (most of a 2 GB download)"
   for m in base.en small.en; do [ -d "$HOME/.cache/huggingface/hub/models--Systran--faster-whisper-$m" ] || echo "MISSING speech timing model $m"; done
+  [ ! -x "$PY" ] || "$PY" -c "import parselmouth" 2>/dev/null || echo "OPTIONAL praat-parselmouth (more emotion in the voice)"
   echo "Check finished."; exit 0
 fi
 
@@ -55,6 +56,8 @@ L=$(mktemp)
 if "$PY" -c "from faster_whisper import WhisperModel as W
 for m in ('base.en','small.en'): W(m,device='cpu',compute_type='int8')" >"$L" 2>&1; then rm -f "$L"; echo "ready"
 else tail -5 "$L"; echo "The download did not finish. Check the internet connection and run this again."; exit 1; fi
+# Praat (small, optional) lets a line sound sad, excited or happy
+"$PY" -c "import parselmouth" 2>/dev/null || uv pip install --quiet --python "$PY" praat-parselmouth || echo "note: could not add praat-parselmouth; videos still work, with less emotion in the voice"
 
 # let AI tools find the skill from any folder (skipped when a plugin manager installed it, or if one is already there)
 case "$SKILL" in */plugins/*) ;; *)
