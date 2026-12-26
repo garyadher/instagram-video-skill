@@ -1,6 +1,6 @@
-# Instagram Video Skill
+# Instagram Video Skill by Giridhar Venkateswaran
 
-Created by **Giridhar Venkateswaran**.
+Unofficial: made independently by Giridhar Venkateswaran. Not affiliated with or endorsed by Instagram or Meta.
 
 Give Claude one sentence and get a complete plan for a 15-30 second vertical video: the hook, the narration, a new picture every one to three seconds, captions, transitions, sound notes and the post text. It works for Instagram Reels, TikTok and YouTube Shorts.
 

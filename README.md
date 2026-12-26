@@ -106,6 +106,7 @@ python3 $S build my-quiz          # the finished video
 
 ## Good to know
 
+- Unofficial: made independently by Giridhar Venkateswaran. Not affiliated with or endorsed by Instagram or Meta.
 - Tested on macOS with Apple silicon only. Linux should work but hasn't been tried. It can't render inside a phone app.
 - The style is illustrated motion graphics, not realistic footage or people.
 - The voice is computer-generated. Each platform has its own rules on labelling AI content, so check them.
