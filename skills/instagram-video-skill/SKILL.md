@@ -1,0 +1,71 @@
+---
+name: instagram-video-skill
+description: "Instagram Video Skill by Giridhar Venkateswaran. Turns one sentence into a finished vertical video for Instagram Reels, TikTok or YouTube Shorts: script, narration, drawn animation, transitions, timed captions, original music, sound effects and quality checks. No paid video generator, stock library or voice service: everything renders on the user's own computer, so it suits automated daily videos. Makes 15-30 second narrated stories, timed book and trivia quizzes (5 questions, each harder, 3-second countdowns), and carousels. Use whenever the user wants a reel, Short, TikTok, carousel, quiz video or faceless video about a book, idea, quote, myth, fact, list or product story, or says \"make me a reel\", \"make a quiz video\", \"a video every day\", \"a week of reels\" or \"automate my Instagram videos\", even if no tool is named. Not for editing the user's own footage or making photorealistic people."
+license: MIT
+---
+
+# Instagram Video Skill
+
+Created by Giridhar Venkateswaran.
+
+You write two short files: `story.json` (words, voice, sounds) and `scenes.js` (one small drawing function per picture). The kit does captions, transitions, camera, music, mixing, rendering and checks.
+
+A constant background, one text motion and one tone of voice make every reel feel the same. So the picture changes with every thought, each line is voiced differently, and each reel gets its own art style.
+
+**Length rule: every video is 15 to 30 seconds.** `build` and `photo` refuse anything else.
+
+**Motion rule: something new happens about once a second, inside pictures as well as between them.** A drawn picture with only a slow zoom counts as still. Read `references/motion.md` before writing scenes: it has the `mo.*` tools and the transitions.
+
+## Workflow
+`S=<this skill folder>/scripts/story.py`
+
+1. **Story.** One surprising, true thing. Check every fact and quotation against a source before writing it, and list it in `sources`.
+2. `python3 $S new <dir>`, then rewrite both files. Read `story/example-motion` once; it is the template (`story/example` shows a painterly style).
+3. `python3 $S draft <dir>`: voice, timing, contact sheet. Fix each `CHECK:` line, look at `out/draft.jpg`, fix the art. Use `draft --keep-voice` when only pictures changed, `look <dir> 3.2 7.5` for single moments.
+4. `python3 $S build <dir> --keep-voice`: 1440x2560, 30 fps. Every line should say PASS. Read the `heard:` text, because it shows words the voice mumbles. `check <dir>` repeats the checks without rendering.
+5. Deliver the mp4 and caption. You can't hear it, so ask the user to play it once. Post or schedule only when asked, following the account's rules. Tell the user the voice is computer-generated and that labelling rules are set by each platform.
+
+Several reels: draft them all at once, then build three at a time with `WORKERS=3`.
+
+## Story shape (45-65 words, 15-30 s)
+| Seconds | Beat |
+|---|---|
+| 0-3 | Hook: a belief to overturn, a question or a challenge. Picture and caption complete on frame 1 |
+| 3-6 | The turn: "Wrong." "Nope." |
+| 6-18 | 3-5 short beats, a new picture for each, one of them quiet |
+| 18-24 | Payoff |
+| last 3-4 | A choice people can answer in one word (`versus` end card) |
+
+**Quiz with timers** (5 questions, each harder, 3 seconds each, whole question read aloud): read `references/quiz.md`. It needs only `story.json`.
+
+Other shapes that work: three clues then a countdown; a mystery told in order; "you've been reading this wrong".
+Give people time: one idea per picture, 1.2-3.5 s each, under 3.5 words a second. Too long? Cut words; don't speed up.
+
+## Every reel looks different
+Before starting, look at the last few projects and change **all** of these: art style, voice, mood, caption style, colours, main transitions, story shape.
+- Art styles to try: detective noir, Greek pottery, pop-art comic, brass sea chart, cut paper, pixel art, travel poster, linocut, stained glass, blueprint, neon sign, Art Deco, chalkboard, embroidery, woodblock print, shadow puppets, tarot card, illuminated manuscript.
+- Within a reel, change the framing too: wide, close-up, overhead, big type, object on a plain field.
+
+## story.json
+Top: `slug`, `voice` (Kokoro id: am_fenrir, am_puck, am_michael, af_heart, bf_emma, bf_isabella, bm_george, bm_lewis), `mood` (drive = modern beat, noir, epic, flirty, deep, parlour, arcade, wonder), `key`, `tail` (seconds after the last word, 1.4), `style`, `lines`, `caption`, `sources`.
+`style`: `cap` (duo = small plain words with big italic key words, pop, serif, tape, type, block), `punch` (zoom kick on each cut, 0.05), `ink`, `key` (highlight), `edge`, `y` (1470), `px`, `grain`, `mottle`.
+Each line: `id`, `say`, `speed` (0.95-1.2), `pitch` (semitones, -1.5 to 1), `gap` (silence after), `cap` (`"first bit|*key* word"`, 2-4 words a chunk, `null` to hide), `capY`, `music` (0-1, drop it for a quiet beat), `voice` (another speaker), `capStyle` (`{ink,key,edge}` for one line, when its background is dark), `fx`.
+`fx`: `["hit", 0]` seconds into the line, or `["hit", "word"]`. Names: hit, whoosh, paper, pop, tick, clock, ding, stab, sting, chime, pen, splash, rumble, wind, fire, blip, power, buzz, glass, heart, riser (ends on the moment), roll (counter), coin, stamp, rip, down. Transitions add their own quiet sound.
+Vary speed, pitch and gap from line to line: that is what stops the voice sounding flat. Reword anything the checker mishears.
+
+## scenes.js
+Canvas 2D in 1080x1920 units; everything in `story/kit.js` is global (its comments are the reference).
+- `const hook=(t,a,b,p)=>{...}`: seconds, picture start, picture end, progress 0-1. Draw from `t` only; no `Math.random`, use `rn(seed)`.
+- `const CUT=()=>[[hook,'a','cut'],[turn,'b','flash'],[close,'b','whipL','word']]`: function, line id, transition, optional offset in seconds or the spoken word to cut on. Transitions: zoom, pull, spin, page, tear, ink, tiles, glitch, blur, drop, whipL/R/U/D, iris, slash, shutter, flash, fade, cut. Use at least 4 kinds, matched to the story.
+- Helpers: `bg P R O L G T` shapes and text, `at` place, `cam` zoom and roll, `rays hills waves fall dots` scenery, `shadow shade` depth, `pixel spr` pixel art, `versus` end card, `word('id','w')` when a word is spoken, `eo back io sg mix` easing.
+- Keep faces and important things between y=250 and y=1350, and away from the caption at 1470. Give every picture an entrance, one action timed to a spoken word, and a reaction (shake, burst, highlight).
+- If the account shows no people, tell it with objects, places, hands, shadows and type.
+
+## Picture posts and Instagram's trending audio
+Read `references/picture-posts.md`.
+
+## Daily or weekly videos, and batches
+Read `references/automation.md`.
+
+## First use on a computer
+If `~/lemo-opuscar` is missing, read `references/setup.md` and set it up with the user.

@@ -1,0 +1,15 @@
+{
+  "name": "instagram-video-skill",
+  "description": "Instagram Video Skill by Giridhar Venkateswaran",
+  "owner": {
+    "name": "Giridhar Venkateswaran"
+  },
+  "plugins": [
+    {
+      "name": "instagram-video-skill",
+      "source": "./",
+      "description": "Turn one sentence into a finished 15-30 second Instagram Reel, TikTok or Short: script, voice, animation, captions, music and quality checks. Timed quizzes, narrated stories and carousels, rendered on your own computer with no paid video service. By Giridhar Venkateswaran.",
+      "category": "video"
+    }
+  ]
+}

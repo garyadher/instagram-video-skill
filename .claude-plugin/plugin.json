@@ -1,0 +1,23 @@
+{
+  "name": "instagram-video-skill",
+  "version": "1.0.0",
+  "description": "Turn one sentence into a finished 15-30 second Instagram Reel, TikTok or Short: script, voice, animation, captions, music and quality checks. Timed quizzes, narrated stories and carousels, rendered on your own computer with no paid video service. By Giridhar Venkateswaran.",
+  "author": {
+    "name": "Giridhar Venkateswaran"
+  },
+  "homepage": "https://github.com/garyadher/instagram-video-skill",
+  "repository": "https://github.com/garyadher/instagram-video-skill",
+  "license": "MIT",
+  "keywords": [
+    "instagram",
+    "reels",
+    "tiktok",
+    "shorts",
+    "video",
+    "quiz",
+    "carousel",
+    "faceless-video",
+    "automation",
+    "animation"
+  ]
+}
