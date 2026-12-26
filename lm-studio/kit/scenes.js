@@ -151,7 +151,7 @@ const SC={
  gallery(t,a,b,p,v,i){wall(v.wall||0,t);const n=Object.keys(OB).slice(v.from,v.from+20);n.forEach((k,j)=>{const X=150+(j%4)*260,Y=230+Math.floor(j/4)*330;ob(k,t,X,Y,.42);T(k,X,Y+150,30,'#fff','GI')})}};
 const SCENES=Object.keys(SC);
 // ---- put the beats together: a new picture for every beat, a closer second framing when a beat is long
-const TRN=['zoom','whipL','tear','iris','page','spin','flash','ink','whipU','tiles','slash','pull','drop','whipR','glitch'];
+const TRN=['zoom','leak','whipL','tear','iris','page','spin','flash','ink','whipU','tiles','slash','pull','drop','whipR','glitch'];
 function CUT(){if(V.some(v=>v.answer))return QUIZ.cuts();const S0=V[0];TH=LOOKS[S0.look]||TH;const out=[],bt=V.filter(v=>v.scene);
   bt.forEach((v,i)=>{const nx=V[V.indexOf(v)+1],end=(nx?nx.at:v.end+1)-.1,sta=i?v.at-.1:0,len=end-sta,mk=(alt)=>{const f=(t,a,b)=>{const A0=sta,B0=end,p=sg(t,A0,B0),dr=()=>{const z=alt?mix(1.32,1.42,sg(t,a,b)):[mix(1,1.07,p),mix(1.08,1,p),1.03][i%3],cy=alt?830:900;cam(z,540,cy,alt?.035:(i%2?-.012:.012),()=>SC[v.scene](t,A0,B0,p,v,i))};if(TH.tiles)mosaic(()=>{dr();over()});else{dr();over()}};Object.defineProperty(f,'name',{value:v.scene+(alt?'_close':'')+i});return f};
     const tr=v.cut||TRN[(i*2+(S0.seed||0))%TRN.length];out.push([mk(0),v.id,i?tr:'cut']);if(len>3.1)out.push([mk(1),v.id,'cut',len*.54])});

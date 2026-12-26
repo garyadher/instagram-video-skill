@@ -101,7 +101,7 @@ A model on its own can only write text. **MCP** (Model Context Protocol) is a st
 ## What leaves your computer
 
 Voice, music, drawing and checking all happen on your computer. Nothing is uploaded.
-- **Internet is used** to download the tools once, and to look up facts.
+- **Internet is used** to download the tools once, to look up facts, and to find free photos on Wikimedia Commons.
 - **With LM Studio**, the writing is local too.
 - **With Claude, Codex, Cursor or Gemini**, your messages go to that company, as in any chat with them.
 
@@ -116,3 +116,4 @@ Voice, music, drawing and checking all happen on your computer. Nothing is uploa
 | `.../story/finish.js`, `d3.js` | Light, glow and texture; 3D objects |
 | `.../story/objects.js`, `quiz.js` | Ready-made objects and quiz scenes |
 | `lm-studio/server.py`, `make.py` | The LM Studio tools |
+| `lm-studio/kit/photos.py`, `photo_scenes.js`, `myvoice.py` | Free photos with credits, their scenes, and one narrator in your own voice |

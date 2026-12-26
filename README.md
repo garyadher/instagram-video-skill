@@ -114,7 +114,7 @@ python3 $S build my-quiz          # the finished video
 
 - Runs Python, Node, a hidden browser window and ffmpeg on your computer to draw, voice and assemble videos.
 - One-time downloads: the Lemo-Opuscar library and voice, and the speech-timing model on first use.
-- No accounts, keys, tracking or uploads. Claude may look up facts on the web. The LM Studio version looks up books on Project Gutenberg and Wikipedia.
+- No accounts, keys, tracking or uploads. Claude may look up facts on the web. The LM Studio version looks up books on Project Gutenberg and Wikipedia, and free photos on Wikimedia Commons.
 
 `directory-plugin/` is a smaller, text-only edition for Claude's plugin directory. It plans videos but doesn't render them.
 

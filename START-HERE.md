@@ -155,6 +155,7 @@ You will see the model work through these tools:
 | `get_started` | Reading the rules, your book list, and the pictures it can use |
 | `search_facts`, `read_source` | Finding a true story in free classic books or Wikipedia |
 | `create_reel` or `create_quiz` | Handing in the script. If something is wrong, it is told what to fix and tries again |
+| `find_photos`, `prepare_photos`, `create_photo_reel` | For a reel about a real person: finding free photos, cutting them out, handing in the script |
 | `confirm_reel` | Starting the voice, pictures and music |
 | `check_reel` | Waiting for the finished file |
 
