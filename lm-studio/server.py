@@ -438,8 +438,7 @@ def check_photo(a,rid=None):
         if not re.search(r'[.!?]["”]?$',s):e.append(f'beat {i}: say must be full sentences that end with . ! or ?')
         if b.get('music') and b['music'] not in PMOOD:e.append(f'beat {i}: music must be one of {PMOOD}')
         if not 1<=len(S)<=3:e.append(f'beat {i}: give 1 to 3 shots.')
-        if n>8 and len(S)<2:e.append(f'beat {i}: {n} words need 2 shots, so the picture never stands still.')
-        if n>17 and len(S)<3:e.append(f'beat {i}: {n} words need 3 shots.')
+        if n>12 and len(S)<2:e.append(f'beat {i}: {n} words need 2 shots, so the picture never stands still.')
         for j,q in enumerate(S,1):
             w=f'beat {i} shot {j}';k=q.get('scene');names.append(k)
             if k not in PSC:e.append(f'{w}: scene "{k}" does not exist. Closest: {difflib.get_close_matches(str(k),PSC,3,.1)}');continue
@@ -533,7 +532,7 @@ PHOTO_GUIDE=['\nPHOTO REEL (use create_photo_reel when the user asks for a reel 
  'Order: search_facts, then read_source several times with different words (childhood, injury, argument, trial, habit, nearly, refused). Collect 8 to 14 exact sentences. find_photos for the person, and for a home town or stadium. prepare_photos with the team or theme colour. create_photo_reel. Compare. confirm_reel. check_reel.',
  'Story: 1 a shocking true fact few people know (5 to 10 words). 2 one sentence on what this video is about. 3 where they came from. 4 the first big moment. 5 what made them different. 6 the hurdle. 7 the comeback. 8 the record. 9 the last line closes the circle with the hook. Facts everybody knows are filler: the little-known ones make people stay.',
  'Voice: ONE calm narrator from the first line to the last. Never ask for different voices or emotions. The feeling comes from the words, the pictures and the music. Always full, connected sentences ("So he came back, and ..."), as if telling a friend.',
- 'Limits: long = 10 to 13 beats, 118 to 152 words. A beat of 1 to 8 words needs 1 shot, 9 to 17 words 2 shots, 18 to 22 words 3 shots. Use the photos evenly, at least 5 different photos (short: 3), at least 9 different scenes (short: 6). Every number on screen must be in a proof sentence.',
+ 'Limits: long = 10 to 13 beats, 118 to 152 words. A beat of up to 12 words needs 1 or 2 shots, a longer one 2 or 3. Use the photos evenly, at least 5 different photos (short: 3), at least 9 different scenes (short: 6). Every number on screen must be in a proof sentence.',
  'Pictures: from_word says at which spoken word the picture changes, on_word at which word the big text lands. Transitions, sounds and captions are added for you. Text in big: 1 to 3 words.',
  'Photos: only free licences are offered and the credits go into the caption automatically. Use a photo only for what it shows. Be fair to real people: no insults, no rumours, no private life that is not in the source.',
  'PHOTO SCENES: '+'; '.join(f'{k}: {v}' for k,v in PSC.items())+'. These always need a photo: '+', '.join(sorted(NEEDP)),'MUSIC for a beat (optional): '+', '.join(PMOOD)]
