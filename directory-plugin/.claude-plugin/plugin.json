@@ -1,8 +1,8 @@
 {
   "name": "instagram-video-skill",
   "displayName": "Instagram Video Skill by Giridhar Venkateswaran",
-  "version": "1.0.1",
-  "description": "Plan 15-30 second Instagram Reels, TikToks, Shorts, timed quizzes and carousels: hook, narration, shot list, captions, sound notes and post text from one sentence. Text-only edition; rendering finished videos needs the free full version on GitHub. By Giridhar Venkateswaran.",
+  "version": "1.1.0",
+  "description": "Plan 15-30 second Instagram Reels, TikToks, Shorts, timed quizzes and carousels from one sentence, then get one ready-to-paste message that makes the finished video on your computer with the free full version. This edition is text-only: it writes the plan. By Giridhar Venkateswaran.",
   "author": {
     "name": "Giridhar Venkateswaran"
   },

@@ -1,6 +1,6 @@
 # Instagram Video Skill
 
-**Type one sentence. Get a finished vertical video.** Script, voice, animation, captions, music and quality checks, made on your own computer by Claude.
+**Type one sentence. Get a finished vertical video.** Script, voice, animation, captions, music and quality checks, made on your own computer by your AI.
 
 Created by **Giridhar Venkateswaran**.
 
@@ -10,11 +10,28 @@ Created by **Giridhar Venkateswaran**.
 
 That is the whole prompt. You get a 1440x2560 MP4 and a caption, ready for Instagram Reels, TikTok or YouTube Shorts.
 
+## Make your first video
+
+**1.** On your computer, open the Claude desktop app (**Code** tab), Codex, Cursor, Gemini CLI or another AI coding app.
+
+**2.** Paste this, with your own idea on the last line:
+
+```text
+Set up the Instagram Video Skill on this computer: get https://github.com/garyadher/instagram-video-skill and follow its AGENTS.md.
+Then make me the finished video file and open it.
+
+My video: a Sherlock Holmes quiz with 5 questions that get harder
+```
+
+**3.** Say yes when it asks for permission. The first time downloads about 2 GB. After that, just ask: *Make me a video about ...*
+
+Stuck, or already have a plan? See [START-HERE.md](START-HERE.md).
+
 ## No paid video tools
 
 You don't need Seedance or another AI video generator, a stock library, a voice subscription, a music licence or an editing app. The pictures are drawn by code, the music is composed for each video, and the voice runs on your computer. No credits are used up, and there is no watermark.
 
-You do need Claude (this is a Claude skill), or the included [LM Studio version](lm-studio/README.md), which uses a free model running on your own machine.
+You do need an AI app that can run things on your computer, or the included [LM Studio version](lm-studio/README.md), which uses a free model running on your own machine.
 
 ## What it makes
 
@@ -34,22 +51,19 @@ Inside every video:
 - Original music in 8 moods
 - Automatic checks for length, loudness, black or frozen frames, pacing, and whether the narration can be understood
 
-## Install
+## Other ways to install
 
-**Claude Code**
+The message above works in every app. In Claude Code you can also install it as a plugin, then say *"Set up the Instagram Video Skill"*:
 ```
 /plugin marketplace add garyadher/instagram-video-skill
 /plugin install instagram-video-skill@instagram-video-skill
 ```
-Or copy `skills/instagram-video-skill` into `~/.claude/skills/`.
-
-**One-time setup.** Say *"Set up the Instagram Video Skill"* and Claude will walk you through it. You need Node 20+, Python 3.10+, ffmpeg 7+ and the free Lemo-Opuscar library:
+By hand, with Node 20+, ffmpeg 7+ and Python 3:
 ```sh
-git clone https://github.com/lemomo-ai/lemo-opuscar ~/lemo-opuscar
-sh ~/lemo-opuscar/plugin/skills/lemo-opuscar/scripts/setup.sh deps voice
+git clone https://github.com/garyadher/instagram-video-skill ~/instagram-video-skill
+sh ~/instagram-video-skill/skills/instagram-video-skill/scripts/setup.sh
 ```
-
-**LM Studio** (local model, no Claude): see [lm-studio/README.md](lm-studio/README.md).
+**LM Studio** (free local model): see [lm-studio/README.md](lm-studio/README.md).
 
 ## How to prompt it
 

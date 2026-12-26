@@ -1,11 +1,9 @@
-# Setup (once, about 2 GB of downloads)
-Tested on macOS with Apple silicon. Linux should work but is untested. Rendering needs a real computer: this does not run in a phone app or a chat without a shell.
+# Setup (once)
+Tested on macOS with Apple silicon. Linux should work but is untested. It needs a real computer: a phone app or a chat without a terminal can't render.
 
-Needed: Git, Node 20+, Python 3.10+, ffmpeg 7+, and the free Lemo-Opuscar library with its core and voice packages.
-```sh
-git clone https://github.com/lemomo-ai/lemo-opuscar ~/lemo-opuscar
-sh ~/lemo-opuscar/plugin/skills/lemo-opuscar/scripts/setup.sh deps voice
-```
-Somewhere else? Set `LIB` to that folder. Tell the user what will be downloaded and get a yes before running it.
+1. Tell the user in one line: it downloads about 2 GB (drawing library, voice, speech timing) and may add Node or ffmpeg through Homebrew. If they asked you to set it up or to make a video, that is enough to start, unless they object.
+2. Run `sh <skill>/scripts/setup.sh`. Allow a long timeout or run it in the background; it takes 5-15 minutes. It ends with `READY` after drawing a test sheet.
+3. If it stops, it names what is missing and how to get it. Help the user with that one thing, then run it again. It continues where it stopped.
+4. Go straight on to the video they asked for.
 
-Check: `python3 <skill>/scripts/story.py new /tmp/test --quiz`, then `draft /tmp/test`. It should end with a line like `29.1s -> .../draft.jpg`. The first draft also downloads the speech-timing model.
+`setup.sh --check` lists what is missing and changes nothing. To keep the library somewhere else, set `LIB` to that folder for every command.

@@ -16,6 +16,8 @@ A constant background, one text motion and one tone of voice make every reel fee
 
 **Motion rule: something new happens about once a second, inside pictures as well as between them.** A drawn picture with only a slow zoom counts as still. Read `references/motion.md` before writing scenes: it has the `mo.*` tools and the transitions.
 
+**Finish the job.** The user wants a video file, not a plan. Unless they ask only for a script, go all the way to the finished MP4 without stopping for approval. If they bring a plan (from the planner edition, another AI or their own notes), build that plan: keep its words, pictures and order, check its facts, and change only what breaks the length rule or a check. Say what you changed.
+
 ## Workflow
 `S=<this skill folder>/scripts/story.py`
 
@@ -23,7 +25,7 @@ A constant background, one text motion and one tone of voice make every reel fee
 2. `python3 $S new <dir>`, then rewrite both files. Read `story/example-motion` once; it is the template (`story/example` shows a painterly style).
 3. `python3 $S draft <dir>`: voice, timing, contact sheet. Fix each `CHECK:` line, look at `out/draft.jpg`, fix the art. Use `draft --keep-voice` when only pictures changed, `look <dir> 3.2 7.5` for single moments.
 4. `python3 $S build <dir> --keep-voice`: 1440x2560, 30 fps. Every line should say PASS. Read the `heard:` text, because it shows words the voice mumbles. `check <dir>` repeats the checks without rendering.
-5. Deliver the mp4 and caption. You can't hear it, so ask the user to play it once. Post or schedule only when asked, following the account's rules. Tell the user the voice is computer-generated and that labelling rules are set by each platform.
+5. Deliver: give the full path of the mp4, open it for the user (`open` on a Mac), and show the caption. Then say how to change it and that next time they can just ask "Make me a video about ...". You can't hear it, so ask the user to play it once. Post or schedule only when asked, following the account's rules. Tell the user the voice is computer-generated and that labelling rules are set by each platform.
 
 Several reels: draft them all at once, then build three at a time with `WORKERS=3`.
 
@@ -68,4 +70,4 @@ Read `references/picture-posts.md`.
 Read `references/automation.md`.
 
 ## First use on a computer
-If `~/lemo-opuscar` is missing, read `references/setup.md` and set it up with the user.
+If `~/lemo-opuscar` is missing, or a command says something is not installed, read `references/setup.md` and do the setup yourself.
