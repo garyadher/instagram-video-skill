@@ -4,6 +4,8 @@ Part of the Instagram Video Skill by Giridhar Venkateswaran.
 
 Lets a model in LM Studio research, write, voice, draw and save finished Instagram reels on your own computer. It does not post or schedule anything.
 
+**New to this? Follow the [step-by-step guide](../START-HERE.md#b-with-lm-studio-step-by-step).** This page is the short version.
+
 ## Use it
 1. Run `python3 install.py`. It lists anything missing with the command to install it, then connects itself to LM Studio. Quit and reopen LM Studio once.
 2. Load a model that is good at using tools and set its context length to 40,000 or more. In tests, a 35B model made good reels in 2 to 5 minutes on an M5 Max. A 9B model worked, but its scripts were duller and needed more corrections.

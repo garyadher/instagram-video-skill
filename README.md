@@ -25,7 +25,7 @@ My video: a Sherlock Holmes quiz with 5 questions that get harder
 
 **3.** Say yes when it asks for permission. The first time downloads about 2 GB. After that, just ask: *Make me a video about ...*
 
-Stuck, or already have a plan? See [START-HERE.md](START-HERE.md).
+Stuck, or already have a plan? See [START-HERE.md](START-HERE.md). It also has a **step-by-step LM Studio guide for beginners**.
 
 ## No paid video tools
 
@@ -63,7 +63,7 @@ By hand, with Node 20+, ffmpeg 7+ and Python 3:
 git clone https://github.com/garyadher/instagram-video-skill ~/instagram-video-skill
 sh ~/instagram-video-skill/skills/instagram-video-skill/scripts/setup.sh
 ```
-**LM Studio** (free local model): see [lm-studio/README.md](lm-studio/README.md).
+**LM Studio** (free local model): follow the [beginner guide](START-HERE.md#b-with-lm-studio-step-by-step).
 
 ## How to prompt it
 
@@ -95,7 +95,7 @@ Recurring jobs use Claude's scheduled tasks and need your computer to be on. The
 your sentence -> story.json + scenes.js -> voice -> word timings -> music + drawing -> checks -> MP4
 ```
 
-Claude writes two short files. The kit does the rest. A quiz needs only the first file:
+Claude writes two short files. The kit does the rest. [How it works](HOW-IT-WORKS.md) explains the rendering and every library in plain words. A quiz needs only the first file:
 
 ```json
 {"ask": ["Where does Holmes", "keep his tobacco?"], "answer": "A PERSIAN SLIPPER",
