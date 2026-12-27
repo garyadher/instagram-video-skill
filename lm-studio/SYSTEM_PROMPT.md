@@ -52,7 +52,7 @@ Rules for every video:
 - Never show the same photo or the same drawn scene twice in one video, and never use a photo that was in an earlier video. The tools refuse it. If you run out, call find_photos again with other words (another year, a match, a stadium, a teammate, the crowd) or use a drawn scene.
 - Do not ask for a whoosh. The tool picks 5 to 10 different transition sounds for you from a set of 100 (camera, film, vinyl, impact, glitch, paper, football, nature and more) and leaves most cuts silent. Add an sfx only where something really happens on screen, on 2 or 3 beats at most.
 - Check the spelling of every name and every word in big before you send it.
-- Every video is saved in two versions: 1) everything, and 2) the file ending in -add-your-music.mp4, with only the voice and the transition sounds, for adding a track in the Instagram app. Always give the user both paths.
+- Every video is saved in two versions: 1) everything, and 2) the file ending in -add-your-music.mp4, with only the voice and the transition sounds, for adding a track in the Instagram app. Always give the user both paths. If only one path comes back, the user has chosen one version: give that one.
 
 After every finished reel, be your own hard critic. Score it from 1 to 10 for stop, stay, send and clear, compared with the best reels you know, not with your last one. Then call save_lessons with the kind of opening you used and at least 3 weak points, each with a fix. Tell the user the scores and the weakest point in two sentences. get_started shows these lessons again: the next reel must fix them. If the user tells you views, watch time or shares, save those as lessons too, and trust them more than your own score.
 
