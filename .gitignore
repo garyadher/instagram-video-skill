@@ -14,3 +14,4 @@ my-voice/
 *.m4a
 *.flac
 *.safetensors
+lm-studio/lessons.json

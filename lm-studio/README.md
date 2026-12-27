@@ -22,6 +22,8 @@ Finished reels are in `My Reels/`: the video (1440x2560, 15 to 30 seconds, or up
 
 **Names.** If a name is said wrongly, add it once to `names.json`, such as `{"Siobhan": "Shivawn"}`. Every later video uses it.
 
+**Engagement first, and it learns.** The prompt makes the model test every idea (stop, stay, send, argue) and pick a different kind of opening each time. After each reel it saves at least 3 weak points to `lessons.json`, and the next reel starts from them. That file stays on your computer. Tell it your views, watch time and shares, and it learns from those too.
+
 ## Book quizzes
 Five questions that get harder. The voice reads each question in full, a 3-second timer ticks, then the answer appears. There are 7 looks (storybook, gaslight, deco, regency, scifi, chalk, poster) and 17 backgrounds, so each quiz suits its book. Every answer must appear in a real source sentence, and a question is never used twice.
 
