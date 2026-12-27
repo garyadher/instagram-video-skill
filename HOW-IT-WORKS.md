@@ -45,6 +45,7 @@ The voice comes first because everything else follows it. If a word lands at 3.2
 - For each moment, the program says "draw the video at 3.20 seconds". The page draws the background, objects, type, captions and transition for exactly that moment.
 - If the video has a `finish`, the graphics card then lights the drawing: a soft glow from lamps and gold, a drifting pool of light, paper or film texture, and colour grading. *(`finish.js`)*
 - Books, coins and other solid objects can be real 3D models with their own lights and shadows, made with three.js. *(`d3.js`)*
+- Real moving film can be used for a line or two: `film.py` fetches only those seconds from Archive.org or Wikimedia Commons (open licences only) and saves them as pictures, so each frame is drawn exactly on time.
 - It takes a 1440x2560 picture of the page, then asks for the next moment, 1/30 of a second later. A 30-second video is **900 pictures**.
 - Five hidden browsers share the work, each drawing its own part of the video. ffmpeg turns the pictures into video as they arrive and joins the parts.
 
@@ -114,6 +115,7 @@ Voice, music, drawing and checking all happen on your computer. Nothing is uploa
 | `.../story/score.py` | Music, effects, mixing |
 | `.../story/kit.js` | Drawing tools, captions, transitions |
 | `.../story/finish.js`, `d3.js` | Light, glow and texture; 3D objects |
+| `.../scripts/film.py`, `study.py` | Real film clips; taking a saved reel apart to learn from it |
 | `.../story/objects.js`, `quiz.js` | Ready-made objects and quiz scenes |
 | `lm-studio/server.py`, `make.py` | The LM Studio tools |
 | `voice-trainer/` | Optional: record, train and use your own voice, on your own computer |
