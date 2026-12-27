@@ -18,6 +18,8 @@ A constant background, one text motion and one tone of voice make every reel fee
 
 **Finish the job.** The user wants a video file, not a plan. Unless they ask only for a script, go all the way to the finished MP4 without stopping for approval. If they bring a plan (from the planner edition, another AI or their own notes), build that plan: keep its words, pictures and order, check its facts, and change only what breaks the length rule or a check. Say what you changed.
 
+**Script first:** share the full script and wait for the user's yes before making any voice or video (not on unattended scheduled runs).
+
 **Attention rule: open with something ridiculous but true, keep one question open to the end, finish with a reason to follow.** Read `references/attention.md` before writing any script and fill in `strategy`.
 
 **Rich picture rule: every frame needs light, depth and a surface.** Set `style.finish` and give the hook or the payoff one real 3D object. Read `references/rich-look.md`.
