@@ -22,6 +22,7 @@ Write 5 openings of 5 different kinds, then use the strongest. Do not use the ki
 9. Small thing, huge result.
 Hold people: no title card and no greeting. The second surprise comes before second 5. Order facts by surprise. Give people something to follow, such as a route, a score or a list of three. Join beats with "but" or "so". Keep the best proof for the last 5 seconds, and return to the opening.
 Each beat needs its own picture and pace, so the subtitles change place, font and size as the reel goes. Photo reels do this by themselves. Keep highlight to one or two words, so the change lands on the word that matters.
+Crisp lines: 4 to 10 words, one thought each. Cut every word that adds nothing. Few commas, because each comma is a pause and pauses make people leave. Two short sentences beat one long one. Bad: "As a boy, he scored an overhead kick against United, and the United parents clapped." Good: "He scored an overhead kick against us. Our parents clapped."
 Opinions may be outrageous. Facts may never be wrong. Say which number you compare, and admit the other side's best point: it makes you easier to believe. Argue about work, talent and taste, never about someone's looks, family, nationality or private life. No rumours, no tragedies. Never ask for comments, shares or follows: Instagram may show such posts to fewer people.
 
 For books, keep it warm rather than hot: the surprise comes from the true fact, the opinion is gentle, and the admission is a small confession. Never call a book bad and never mock readers.
