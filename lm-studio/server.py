@@ -559,16 +559,21 @@ def check_photo(a,rid=None):
         if deep and not deep[0]:e.append('beat 1: this fact is in the opening of the page, so most fans know it. Read deeper (childhood, injuries, rows, habits, a transfer that nearly failed) and open with something people have not heard.')
         if sum(deep)<3:e.append(f'Only {sum(deep)} facts are little known. Use at least 3 from deeper in the source.')
     return e,B
+def hundreds(t):
+    """a trained voice stumbles over 311: give it the words. Years and long numbers stay"""
+    z=lambda n:_U[n-1] if n<20 else _T[n//10-2]+(' '+_U[n%10-1] if n%10 else '')
+    return re.sub(r'(?<![\d.,:-])([1-9])(\d\d)(?![\d%:-]|[.,]\d)',lambda m:_U[int(m[1])-1]+' hundred'+(' and '+z(int(m[2])) if int(m[2]) else ''),t)
 def photo_story(a,B,keep=None):
-    c=color(a.get('color'));slug=re.sub(r'[^a-z0-9]+','-',a['title'].lower()).strip('-')[:44] or 'reel';N=len(B);P={};L=[];mine=MYVOICE.exists() and a.get('voice')!='studio' and not own(a);Y=lambda s:re.sub(r'\b(1[1-9]|20)\d\d\b(?!,)',lambda m:year(m) if int(m[0])<2000 else m[0],s)
+    I=PIX.index();c=color(a.get('color'));slug=re.sub(r'[^a-z0-9]+','-',a['title'].lower()).strip('-')[:44] or 'reel';N=len(B);P={};L=[];mine=MYVOICE.exists() and a.get('voice')!='studio' and not own(a);Y=lambda s:re.sub(r'\b(1[1-9]|20)\d\d\b(?!,)',lambda m:year(m) if int(m[0])<2000 else m[0],s)
     arc=lambda i:'low' if i==0 else 'joy' if i==N-1 else ['drive','deep','epic','drive','wonder','low','hope','epic'][min(7,int((i-1)*8/max(1,N-2)))]
     say_as=a.get('pronounce') or {};say_as={**names_(),**(json.loads(say_as) if isinstance(say_as,str) else say_as)}
     def spoken(t):
-        return Y(aloud(t,say_as))
+        t=Y(aloud(t,say_as));return hundreds(t) if own(a) else t
     for i,b in enumerate(B):
         S=[]
         for q in shots(b):
             q={k:v for k,v in q.items() if v not in(None,'')}
+            if q['scene']=='table' and len({I[z[f]].get('subject') for x in B for z in shots(x) for f in('photo','photo2') if z.get(f) in I})>1:q['nocrest']=True   # two people compared: the badge belongs to only one of them
             for f in('photo','photo2'):
                 if q.get(f):k=q[f]+('_full' if q['scene'] in FULLP else '');P[k]=(f"{q[f]}.jpg" if q['scene'] in FULLP else f'{q[f]}_{c[1:]}.png');q[f]=k
             S.append(q)
