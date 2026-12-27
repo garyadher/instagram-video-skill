@@ -1,4 +1,5 @@
 {
+ "photos_noncommercial": false,
  "blocked_until": [],
  "rules": [
   "Never invent a fact, quote or story. Every fact must come from read_source, and create_reel checks your proof sentences word for word.",

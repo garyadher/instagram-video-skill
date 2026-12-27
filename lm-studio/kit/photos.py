@@ -1,4 +1,4 @@
-"""Real photos of public figures and places from Wikimedia Commons, with their licences, cut out and styled for a reel.
+"""Real photos of public figures and places from Wikimedia Commons and Flickr, with their licences, cut out and styled for a reel.
 find(name) lists them; prepare(ids) downloads a few slowly, removes the background and saves the credit. Only free licences are offered."""
 import html,json,re,shutil,subprocess as sp,tempfile,time,unicodedata,urllib.parse
 from pathlib import Path
@@ -30,8 +30,32 @@ def find(name,word=''):
             if q.get('mime') not in('image/jpeg','image/png') or not FREE.match(lic) or min(q['width'],q['height'])<450 or f in [s['file'] for s in seen]:continue
             if f not in old:n+=1;old[f]=f'p{n}'
             I[old[f]]={**I.get(old[f],{}),**dict(file=f,subject=name,category=c[9:],by=re.sub(r'^(.+?) \1$',r'\1',re.sub(r'\s*\(talk\).*','',m.get('Artist','')))[:80],lic=lic,date=m.get('DateTimeOriginal','')[:40],about=m.get('ImageDescription','')[:160],w=q['width'],h=q['height'],url=q['url'],thumb=q.get('thumburl') or q['url'],page=q.get('descriptionurl',''))};seen.append(I[old[f]])
+    seen+=flickr(name,word,I,seen)
     keep(I);back={v['file']:k for k,v in I.items()};seen.sort(key=lambda s:-sum(z in (s['file']+s['about']+s['category']+s['date']).lower() for z in w))
     return [(back[s['file']],s) for s in seen]
+NC=lambda:bool(json.loads((KIT.parent/'rules.json').read_text()).get('photos_noncommercial')) if (KIT.parent/'rules.json').exists() else False
+def flickr(name,word,I,seen):
+    """photos that Flickr photographers share under open licences, found through Openverse. This is where the match photos are.
+    "photos_noncommercial": true in rules.json also offers the NC licences, which are only for channels that earn no money"""
+    have={v['file']:k for k,v in I.items()};out=[];last_=plain(name).split()[-1]
+    for q in dict.fromkeys([name,f'{name} {word}'.strip()]):
+        for pg in(1,2,3):
+            try:R=json.loads(get('https://api.openverse.org/v1/images/?'+urllib.parse.urlencode(dict(q=q,page=pg,page_size=20,license_type='modification')))).get('results',[])
+            except(PhotoError,ValueError):return out   # this second source is a bonus: carry on without it
+            for r in R:
+                f=f"{(r.get('title') or 'photo')[:90]} [flickr {r['foreign_landing_url'].rstrip('/').split('/')[-1]}]";w,h=r.get('width') or 0,r.get('height') or 0;L=r['license']
+                if r.get('source')!='flickr' or min(w,h)<450 or max(w,h)<900 or 'nd' in L or ('nc' in L and not NC()):continue
+                if last_ not in plain(' '.join([r.get('title') or '']+[t['name'] for t in r.get('tags') or []])) or f in [s['file'] for s in seen+out]:continue
+                if f not in have:have[f]=f'p{len(I)+1}'
+                I[have[f]]={**I.get(have[f],{}),**dict(file=f,subject=name,category='Flickr',by=(r.get('creator') or '')[:80],lic={'pdm':'Public domain','cc0':'CC0'}.get(L,f"CC {L.upper()} {r['license_version']}"),date='',about='',w=w,h=h,url=r['url'],thumb=r['thumbnail'],page=r['foreign_landing_url'])};out.append(I[have[f]])
+            if len(R)<20:break
+    return out
+def look(i):
+    """a 64-point fingerprint: nearly equal numbers mean nearly the same picture"""
+    import numpy as np;from PIL import Image
+    a=np.asarray(Image.open(LIB/f'{i}.jpg').convert('L').resize((9,8),Image.LANCZOS)).astype(int);return (a[:,1:]>a[:,:-1]).ravel()
+def twins(ids):
+    F={i:look(i) for i in dict.fromkeys(ids) if (LIB/f'{i}.jpg').exists()};K=list(F);return [(a,b) for n,a in enumerate(K) for b in K[n+1:] if (F[a]!=F[b]).sum()<=9]
 def prepare(ids,accent='#d8121f'):
     I=index();R=[];todo=[]
     for i in ids:
@@ -73,7 +97,7 @@ def credits(ids):
     """the caption line the licences ask for"""
     I=index();G={}
     for i in dict.fromkeys(ids):s=I[i];G.setdefault(s['lic'],[]).append(s['by'] or 'unknown')
-    return 'Photos via Wikimedia Commons, edited (backgrounds removed, part black and white): '+'; '.join(', '.join(dict.fromkeys(v))+f' ({k})' for k,v in G.items())+'.'
+    return 'Photos via '+' and '.join([w for w,z in(('Wikimedia Commons',any(I[i].get('category')!='Flickr' for i in ids)),('Flickr',any(I[i].get('category')=='Flickr' for i in ids))) if z])+', edited (backgrounds removed, part black and white): '+'; '.join(', '.join(dict.fromkeys(v))+f' ({k})' for k,v in G.items())+'.'
 def sheet(ids,accent,out):
     from PIL import Image,ImageDraw;c=Image.new('RGB',(300*min(6,len(ids)),340*((len(ids)+5)//6)),'#777');d=ImageDraw.Draw(c)
     for n,i in enumerate(ids):

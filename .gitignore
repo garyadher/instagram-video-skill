@@ -4,6 +4,8 @@ lm-studio/My Reels/
 lm-studio/library/
 lm-studio/work/
 lm-studio/my-voice.json
+lm-studio/badges/*
+!lm-studio/badges/README.txt
 lm-studio/kit/cutout
 # voices are private: recordings and trained models never belong in this project
 MyVoice/

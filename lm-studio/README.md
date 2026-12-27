@@ -14,7 +14,13 @@ Lets a model in LM Studio research, write, voice, draw and save finished Instagr
 
 LM Studio asks before each tool runs. You can choose to always allow reel-studio.
 
-Finished reels are in `My Reels/`: the video (1440x2560, 15 to 30 seconds, or up to 48 for a photo reel), `caption.txt`, `cover.jpg`, and `script and sources.txt`.
+Finished reels are in `My Reels/`: the video (1440x2560, 15 to 30 seconds, or up to 48 for a photo reel), `caption.txt`, `cover.jpg`, and `script and sources.txt`. Every video is saved twice: one with everything, and one ending in `-add-your-music.mp4` with only the voice and the transition sounds, so you can add a track in the Instagram app.
+
+**Sounds.** Each video gets 5 to 10 different transition sounds from a set of 100, all made by code, and most cuts stay silent. Hear them all: `python3 kit/sounds.py sheet sounds.wav`.
+
+**No repeats.** The same photo or drawn scene is never shown twice in a video, and a photo used in one video is not used in the next.
+
+**Names.** If a name is said wrongly, add it once to `names.json`, such as `{"Siobhan": "Shivawn"}`. Every later video uses it.
 
 ## Book quizzes
 Five questions that get harder. The voice reads each question in full, a 3-second timer ticks, then the answer appears. There are 7 looks (storybook, gaslight, deco, regency, scifi, chalk, poster) and 17 backgrounds, so each quiz suits its book. Every answer must appear in a real source sentence, and a question is never used twice.
@@ -22,9 +28,9 @@ Five questions that get harder. The voice reads each question in full, a 3-secon
 ## Photo reels about real people
 Ask: "Make a photo reel about Ella Fitzgerald". The model then:
 1. Reads the person's page and looks for facts few people know. The opening line must be one of them, and it is refused if it comes from the first part of the page, which everybody has read.
-2. Finds free photos on Wikimedia Commons, with date, photographer and licence. It cuts the person out, turns the photo black and white, and keeps only the team colour. Credits go into the caption automatically.
+2. Finds free photos on Wikimedia Commons and Flickr, with date, photographer and licence. If your channel earns nothing, you can also allow non-commercial licences with `"photos_noncommercial": true` in `rules.json`. It cuts the person out, turns the photo black and white, and keeps only the team colour. Credits go into the caption automatically.
 3. Records **one narrator from start to finish**: a studio voice, or your own (below).
-4. Builds the video: 17 kinds of picture, 1 to 3 pictures a sentence, warm light flares and other transitions, spinning 3D ball, cup and heart, and music that changes with the story while the voice stays the same.
+4. Builds the video: 20 kinds of picture (cut-outs, full-colour action photos, a table of statistics, your club's badge from `badges/`), 1 or 2 pictures a sentence, warm light flares and other transitions, spinning 3D ball, cup and heart, and music that changes with the story while the voice stays the same.
 
 `length: long` gives 36 to 48 seconds, `short` gives 15 to 30. Prepared photos stay in `library/photos/`; `last-photos.jpg` there shows the latest ones. Look at it, because the model cannot see whether a photo shows the right person.
 
