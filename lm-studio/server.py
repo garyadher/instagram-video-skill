@@ -290,7 +290,7 @@ def confirm_reel(draft_id):
     else:e,B,E=check(a)
     if e:raise Bad('Not started:\n- '+'\n- '.join(e))
     J=photo_story(a,B) if ph else quiz_story(a,B) if quiz else story(a,B,E);rid=time.strftime('%Y%m%d-%H%M%S-')+J['slug'];start(rid,J);p.unlink()
-    return f"Started. reel_id: {rid}\nLook: {J['look']}, music: {J['mood']}, voice: {'your own voice' if str(J['voice']).startswith('service:') else J['voice']}. It takes about {'3 to 8' if ph else '1 to 3'} minutes. Now call check_reel with this reel_id."
+    return f"Started. reel_id: {rid}\nLook: {J['look']}, music: {J['mood']}, voice: {'your own voice' if str(J['voice']).startswith('service:') else J['voice']}. It takes about {'5 to 12' if J.get('openings') else '3 to 8' if ph else '1 to 3'} minutes. Now call check_reel with this reel_id."
 def change_reel(reel_id,beat=None,changes=None,ending=None,caption=None,pronounce=None):
     D=WORK/reel_id
     if not (D/'story.json').exists():raise Bad('No such reel_id. Call list_reels.')
@@ -468,6 +468,20 @@ def typo(t,known):
             z=difflib.get_close_matches(w,W,1,.8)
             if z and z[0]!=w and not(w.startswith(z[0]) or z[0].startswith(w)):return w,z[0]
 BADGES=ROOT/'badges'
+def ops(a):return [o for o in aslist(a.get('openings') or []) if isinstance(o,dict)] if a.get('openings')!='none' else []
+def variant(a,o):
+    """the same reel with another opening in place of its first one or two beats"""
+    N=[dict(b) for b in aslist(o.get('beats') or []) if isinstance(b,dict)];k=max(1,min(2,int(o.get('replaces') or len(N) or 1)));return {**a,'openings':None,'beats':N+[dict(b) for b in aslist(a.get('beats') or [])][k:]},N,k
+def check_openings(a,B,rid):
+    e=[];O=ops(a);want=RULES.get('football_openings',0);ball=bool(a.get('badge')) or any(q.get('scene') in BALL for b in B for q in b['shots'])
+    if want>1 and ball and a.get('openings')!='none' and len(O)!=want-1:e.append(f'openings: a football reel is made with {want} different openings, to test which one stops people. Send {want-1} more in openings, each a different kind, and make sure the last line of the reel answers all of them. Only if the user wants a single video, send openings "none".')
+    for n,o in enumerate(O,2):
+        v,N,k=variant(a,o)
+        if not 1<=len(N)<=2:e.append(f'opening {n}: send 1 or 2 beats.');continue
+        if norm(str(N[0].get('say')))==norm(str(B[0].get('say'))):e.append(f'opening {n} says the same as opening 1.')
+        e+=[f'opening {n}: {x}' for x in check_photo(v,rid or 'opening')[0]]
+    if len({norm(str(o.get('family'))) for o in O})<len(O):e.append('openings: use a different kind (family) for each.')
+    return e
 def check_photo(a,rid=None):
     e=[];B=[b for b in aslist(a.get('beats') or []) if isinstance(b,dict)];PR=proofs_of(a);title=(a.get('title') or '').strip();c=color(a.get('color'));I=PIX.index();short=a.get('length')=='short';lo,hi,n0,n1=(50,92,6,13) if short else (118,152,10,13);used=[];names=[]
     if own(a):lo,hi=(42,100) if short else (96,126)   # a trained voice reads at a natural, slower pace
@@ -559,12 +573,22 @@ def check_photo(a,rid=None):
                 except Bad:pass
         if deep and not deep[0]:e.append('beat 1: this fact is in the opening of the page, so most fans know it. Read deeper (childhood, injuries, rows, habits, a transfer that nearly failed) and open with something people have not heard.')
         if sum(deep)<3:e.append(f'Only {sum(deep)} facts are little known. Use at least 3 from deeper in the source.')
+    if not e and a.get('openings')!=None or not e and not rid:e+=check_openings(a,B,rid)
     return e,B
 def hundreds(t):
     """a trained voice stumbles over 311: give it the words. Years and long numbers stay"""
     z=lambda n:_U[n-1] if n<20 else _T[n//10-2]+(' '+_U[n%10-1] if n%10 else '')
     return re.sub(r'(?<![\d.,:-])([1-9])(\d\d)(?![\d%:-]|[.,]\d)',lambda m:_U[int(m[1])-1]+' hundred'+(' and '+z(int(m[2])) if int(m[2]) else ''),t)
 def photo_story(a,B,keep=None):
+    J=photo_story1({**a,'openings':None},B,keep);J['request']=a;O=[]
+    for o in ops(a):
+        v,N,k=variant(a,o);q=photo_story1(v,check_photo(v,'opening')[1],J)
+        for f in('photos','photo_files'):J[f].update(q[f])
+        O.append(dict(family=str(o.get('family') or ''),replace=k,lines=[{x:y for x,y in l.items() if x!='id'} for l in q['lines'][:len(N)]]))
+    if O:
+        J['openings']=O;ids=[x.split('_')[0] for x in J['photos'] if x!='crest'];t=J['caption'][len(a['caption'].strip()):].split('\n\n');t[1]=PIX.credits(ids);J['caption']=a['caption'].strip()+'\n\n'.join(t)   # one caption for all, so only the opening differs
+    return J
+def photo_story1(a,B,keep=None):
     I=PIX.index();c=color(a.get('color'));slug=re.sub(r'[^a-z0-9]+','-',a['title'].lower()).strip('-')[:44] or 'reel';N=len(B);P={};L=[];mine=MYVOICE.exists() and a.get('voice')!='studio' and not own(a);Y=lambda s:re.sub(r'\b(1[1-9]|20)\d\d\b(?!,)',lambda m:year(m) if int(m[0])<2000 else m[0],s)
     arc=lambda i:'low' if i==0 else 'joy' if i==N-1 else ['drive','deep','epic','drive','wonder','low','hope','epic'][min(7,int((i-1)*8/max(1,N-2)))]
     say_as=a.get('pronounce') or {};say_as={**names_(),**(json.loads(say_as) if isinstance(say_as,str) else say_as)}
@@ -589,6 +613,8 @@ def create_photo_reel(**a):
     if e:raise Bad('Not started. Fix these and call create_photo_reel again with everything:\n- '+'\n- '.join(e))
     did=time.strftime('%Y%m%d-%H%M%S');a['photo_reel']=True;save(WORK/f'draft-{did}.json',a);I=PIX.index();o=['\nPHOTO CHECK. A photo may only stand for what it really shows. Wrong year, wrong shirt or wrong match? Change it, or use a drawn scene.']
     for i,b in enumerate(B,1):o+=[f"{i}. YOU SAY: {b['say']}\n   PHOTO: {I[q[f]]['file'][:80]} | taken {I[q[f]]['date'][:16] or 'date unknown'}" for q in shots(b) for f in('photo','photo2') if q.get(f)]
+    for n,z in enumerate(ops(a),2):
+        v,N,k=variant(a,z);o.append(f"\nOPENING {n} ({z.get('family','')}), replaces the first {'line' if k==1 else str(k)+' lines'}. Compare with its proof too:");o+=[f"   YOU SAY: {b.get('say')}\n   PROOF: {(proofs_of(a)[int(b['proof'])-1].get('sentence') if str(b.get('proof')).isdigit() and 0<int(b['proof'])<=len(proofs_of(a)) else 'none, so it must state no fact')}" for b in N]
     return review(a,B)+'\n'+'\n'.join(o)+f'\n\nNothing is being made yet. Fix anything that says more than its source. If every line and photo is right, show the user the full script and wait for a yes. Only after that yes, call confirm_reel with draft_id {did}.'
 PHOTO_GUIDE=['\nPHOTO REEL (use create_photo_reel when the user asks for a reel about a real person, such as a footballer, singer or actor)',
  'Order: search_facts, then read_source several times with different words (childhood, injury, argument, trial, habit, nearly, refused). Collect 8 to 14 exact sentences. find_photos for the person, and for a home town or stadium. prepare_photos with the team or theme colour. create_photo_reel. Compare. Show the user the script and wait for a yes. confirm_reel. check_reel.',
@@ -632,7 +658,7 @@ TOOLS=[('get_started','Call this first, once per conversation. Gives the rules, 
 ('create_quiz','Submit a book quiz: 5 questions that get harder. It is checked and comes back with a draft_id. Then call confirm_reel.',O(dict(versions=s('Leave out. Only when the user asks: plain = without music, both = with music and without, music = only with music',enum=['plain','both','music']),title=s('Book or author, such as Sherlock Holmes'),voice=s('Leave out for the user\'s usual narrator. studio = a studio voice, only if the user asks',enum=['mine','studio']),subtitle=s('Such as: The Baker Street quiz'),theme=s('Look',enum=list(THEMES)),hard=dict(type='boolean',description='true for a quiz that starts tricky'),cover_object=s('Object for the opening picture'),questions=dict(type='array',description='Exactly 5, easiest first',items=O(dict(question=s('3 to 8 words, ends with ?'),answer=s('Short answer'),room=s('Background',enum=list(ROOMS)),object=s('Object shown while people think. It must not show the answer'),reveal=s('Object it turns into when the answer appears'),proof=dict(type='integer',description='Number of the sentence in proofs that contains the answer')),['question','answer','room','object','proof'])),proofs=dict(type='array',description='Exact sentences from read_source',items=O(dict(source_id=s('Source'),sentence=s('Exact sentence')),['source_id','sentence'])),caption=s('2 or 3 sentences. Ask people to comment their score'),hashtags=s('8 to 12 hashtags in one string')),['title','theme','questions','proofs','caption']),create_quiz),
 ('find_photos','Find free, legal photos of a real person or place on Wikimedia Commons and Flickr, with date, author and licence.',O(dict(name=s('Exact name, such as Ella Fitzgerald or Carnegie Hall'),about=s('Words that should come first, such as: 1954 concert')),['name']),find_photos),
 ('prepare_photos','Download up to 6 photos, remove the background and keep only one colour. Use the same color as in create_photo_reel.',O(dict(ids=dict(type='array',items=dict(type='string'),description='Photo ids from find_photos'),color_name=s('Team or theme colour, such as red')),['ids']),prepare_photos),
-('create_photo_reel','Submit a reel about a real person, told with photos and one narrator. It is checked and comes back with a fact check, a photo check and a draft_id. Then call confirm_reel.',O(dict(versions=s('Leave out. Only when the user asks: plain = without music, both = with music and without, music = only with music',enum=['plain','both','music']),title=s('Short title'),length=s('long = 40 to 48 seconds, 118 to 152 words (96 to 126 when my-voice.json has a service), 10 to 13 beats. short = 15 to 35 seconds, 50 to 92 words (42 to 100), 6 to 13 beats',enum=['long','short']),color=s('Team or theme colour, the same as in prepare_photos'),badge=s('Optional: name of a club badge in the badges folder. It appears in table, crest, words and finale'),pronounce=dict(type='object',description='Foreign or difficult names and how they sound in plain English letters, such as {"Siobhan":"Shivawn"}. The captions keep the real spelling'),voice=s('Leave out to use my-voice.json when it is set up',enum=['mine','studio']),beats=dict(type='array',items=pbeat),proofs=dict(type='array',description='Exact sentences from read_source',items=O(dict(source_id=s('Source'),sentence=s('Exact sentence')),['source_id','sentence'])),caption=s('2 or 3 sentences and a question. Photo credits are added for you'),hashtags=s('5 to 12 hashtags in one string')),['title','length','color','beats','proofs','caption']),create_photo_reel),
+('create_photo_reel','Submit a reel about a real person, told with photos and one narrator. It is checked and comes back with a fact check, a photo check and a draft_id. Then call confirm_reel.',O(dict(versions=s('Leave out. Only when the user asks: plain = without music, both = with music and without, music = only with music',enum=['plain','both','music']),title=s('Short title'),length=s('long = 40 to 48 seconds, 118 to 152 words (96 to 126 when my-voice.json has a service), 10 to 13 beats. short = 15 to 35 seconds, 50 to 92 words (42 to 100), 6 to 13 beats',enum=['long','short']),color=s('Team or theme colour, the same as in prepare_photos'),badge=s('Optional: name of a club badge in the badges folder. It appears in table, crest, words and finale'),pronounce=dict(type='object',description='Foreign or difficult names and how they sound in plain English letters, such as {"Siobhan":"Shivawn"}. The captions keep the real spelling'),voice=s('Leave out to use my-voice.json when it is set up',enum=['mine','studio']),beats=dict(type='array',items=pbeat),openings=dict(type='array',description='Football reels: 2 extra openings of different kinds, for testing as trial reels. The rest of the reel stays the same. Each replaces the first 1 or 2 beats and must lead naturally into the next beat',items=O(dict(family=s('Kind of opening, such as: blind test'),beats=dict(type='array',items=pbeat,description='1 or 2 beats'),replaces=dict(type='integer',description='How many of the first beats it replaces: 1 or 2')),['family','beats','replaces'])),proofs=dict(type='array',description='Exact sentences from read_source',items=O(dict(source_id=s('Source'),sentence=s('Exact sentence')),['source_id','sentence'])),caption=s('2 or 3 sentences and a question. Photo credits are added for you'),hashtags=s('5 to 12 hashtags in one string')),['title','length','color','beats','proofs','caption']),create_photo_reel),
 ('confirm_reel','Make the video: voice, pictures, music, saved on this Mac. Only after the user has read the script and said yes.',O(dict(draft_id=s('From create_reel')),['draft_id']),confirm_reel),
 ('check_reel','See whether a reel is finished. Waits up to 40 seconds. Call again while it is still working.',O(dict(reel_id=s('From create_reel')),['reel_id']),check_reel),
 ('change_reel','Change one beat, the ending or the caption of a reel and make it again.',O(dict(reel_id=s('The reel'),beat=dict(type='integer',description='Beat number, from 1'),changes=dict(type='object',description='Only the beat fields to change, such as {"scene":"night"}'),ending=dict(type='object',description='Only the ending fields to change'),caption=s('New caption'),pronounce=dict(type='object',description='Photo reels: how a name sounds, such as {"Siobhan":"Shivawn"}')),['reel_id']),change_reel),

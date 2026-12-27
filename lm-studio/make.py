@@ -3,6 +3,7 @@
 import datetime,json,os,re,shutil,subprocess as sp,sys,time
 from pathlib import Path
 D=Path(sys.argv[1]).resolve();ROOT=Path(__file__).resolve().parent;LIB=os.environ.setdefault('LIB',os.path.expanduser('~/lemo-opuscar'));PY=LIB+'/.venv/bin/python';ST=ROOT/'kit/story.py'
+sys.path.insert(0,str(ROOT/'kit'));import story as KIT
 def status(state,stage='',message=''):
     q=D/'status.tmp';q.write_text(json.dumps(dict(state=state,stage=stage,message=message,at=time.time())));q.replace(D/'status.json')
 def mine():
@@ -49,31 +50,25 @@ try:
         json.dump(J,open(D/'story.json','w'),indent=1,ensure_ascii=False);d=voice()
     if d>J.get('max',30):status('failed',message=f'The narration is {d:.0f} seconds and the limit is {J.get("max",30)}. Remove about {int((d-J.get("max",30)+2)*2.4)+2} words and call create_reel again.');sys.exit()
     if d<15:status('failed',message=f'The narration is only {d:.0f} seconds. Add one or two beats and call create_reel again.');sys.exit()
-    # join captions that would flash by too quickly to read
-    W=json.load(open(D/'vo/words.json'));changed=False
-    for l,w in zip(J['lines'],W):
-        if not l.get('cap'):continue
-        C=l['cap'].split('|');i=0
-        while len(C)>1 and i<len(C):
-            k=sum(len(c.split()) for c in C[:i]);n=len(C[i].split());T=w['words']
-            if sum(len(c.split()) for c in C)!=len(T):break
-            t=(T[k+n][1] if k+n<len(T) else T[-1][2])-T[k][1]
-            if t<.34:
-                j=i+1 if i+1<len(C) else i-1;a,b=min(i,j),max(i,j)
-                if len((C[a]+C[b]).replace('*',''))<=30:C[a:b+1]=[C[a]+' '+C[b]];changed=True;i=a;continue
-            i+=1
-        l['cap']=w['cap']='|'.join(C)
-    if changed:json.dump(J,open(D/'story.json','w'),indent=1,ensure_ascii=False);json.dump(W,open(D/'vo/words.json','w'),ensure_ascii=False)
+    KIT.fit_captions(D)
     status('working','drawing the pictures and mixing the music')
     r=sp.run([sys.executable,str(ST),'build',str(D),'--keep-voice'],capture_output=True,text=True);print(r.stdout,r.stderr,flush=True);mp4=D/(J['slug']+'.mp4')
     if r.returncode or not mp4.exists():raise RuntimeError('The drawing step failed: '+(r.stderr or r.stdout)[-300:])
     checks=re.findall(r'^(PASS|FAIL) ([^:]+): (.*)$',r.stdout,re.M);bad=[f'{n}: {x}' for v,n,x in checks if v=='FAIL']
-    A=J['request'];F=ROOT/'My Reels'/f"{datetime.date.today()} {re.sub(r'[^\w ,-]','',A['title'])[:60].strip()}";F.mkdir(parents=True,exist_ok=True);out=F/(J['slug']+'.mp4');shutil.move(mp4,out);two=D/(J['slug']+'-add-your-music.mp4');out2=F/two.name
+    A=J['request'];F=ROOT/'My Reels'/f"{datetime.date.today()} {re.sub(r'[^\w ,-]','',A['title'])[:60].strip()}";F.mkdir(parents=True,exist_ok=True);many=J.get('openings') or [];out=F/(J['slug']+('-opening-1' if many else '')+'.mp4');shutil.move(mp4,out);two=D/(J['slug']+'-add-your-music.mp4');out2=F/two.name
     out2.unlink(missing_ok=True)
     if two.exists():shutil.move(two,out2)
+    extra=[]
+    for n,o in enumerate(many,2):
+        for end in('.mp4','-add-your-music.mp4'):
+            f=D/f"{J['slug']}-opening-{n}{end}"
+            if f.exists():
+                t=F/f.name;shutil.move(f,t)
+                if end=='.mp4':extra.append((n,o,t))
+    if many:(F/'how to test.txt').write_text(KIT.PLAN+'\n'+'\n'.join([f"Opening 1: {J['lines'][0]['say']}"]+[f"Opening {n} ({o['family']}): {' '.join(l['say'] for l in o['lines'])}" for n,o,_ in extra])+'\n')
     (F/'caption.txt').write_text(J['caption']+'\n');(F/'script and sources.txt').write_text('SCRIPT\n'+'\n'.join(l['say']+(' -> '+l['answer'] if l.get('answer') else '') for l in J['lines'])+'\n\nPROOF\n'+'\n'.join(f"{p['source_id']}: \"{p['sentence']}\"" for p in A['proofs'])+photo_list()+'\n\nCHECKS\n'+'\n'.join(' '.join((v,n+':',x)) for v,n,x in checks)+'\n')
     sp.run(['ffmpeg','-v','error','-y','-ss','0.9' if J.get('photo_reel') else '1.5','-i',str(out),'-frames:v','1','-q:v','2',str(F/'cover.jpg')])
     p=ROOT/'made.json';M=[m for m in (json.load(open(p)) if p.exists() else []) if m.get('id')!=D.name];M.append(dict(title=A['title'],id=D.name,look=J['look'],mood=J['mood'],voice=J['voice'],file=str(out),made=str(datetime.date.today()),**({'questions':[q['question'] for q in A['questions']]} if A.get('questions') else {})));p.write_text(json.dumps(M,indent=1,ensure_ascii=False))
-    status('done',message=f"FINISHED ({d:.0f} seconds). "+(f"Two versions are saved on this Mac:\n1. Everything (voice, music, sounds): {out}\n2. Voice and transition sounds only, for adding a track in Instagram: {out2}" if out2.exists() else f"Saved on this Mac: {out}")+f"\nThe caption is in caption.txt beside it.\n"+('All checks passed.' if not bad else 'Checks that need attention:\n- '+'\n- '.join(bad))+'\nTell the user where the video is, the caption, and to watch it once before posting.')
+    status('done',message=f"FINISHED ({d:.0f} seconds). "+(f"Two versions are saved on this Mac:\n1. Everything (voice, music, sounds): {out}\n2. Voice and transition sounds only, for adding a track in Instagram: {out2}" if out2.exists() else f"Saved on this Mac: {out}")+''.join(f'\nOpening {n} ({o["family"]}): {t}' for n,o,t in extra)+(f'\nThese are the same reel with different openings. How to test them: {F/"how to test.txt"}' if extra else '')+f"\nThe caption is in caption.txt beside it.\n"+('All checks passed.' if not bad else 'Checks that need attention:\n- '+'\n- '.join(bad))+'\nTell the user where the video is, the caption, and to watch it once before posting.')
 except SystemExit:raise
 except Exception as e:status('failed',message=f'{e}\nFull log: {D/"log.txt"}')

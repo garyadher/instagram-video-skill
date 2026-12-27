@@ -61,3 +61,7 @@ Writing, voice, music, drawing, rendering and checks. Books and pages it has alr
 - It checks that each proof sentence is really in the source. It cannot judge whether the narration says the same thing, so read `script and sources.txt` and watch the video before posting. For facts that are not from a book itself, the source is usually Wikipedia.
 - Pictures come from a built-in set of about 90 objects, 19 scenes and 12 art styles. The model can add simple objects.
 - Book stories cannot contain people or faces in the pictures. Photo reels can show a real person, but only from free photos. You are responsible for how you use a person's image.
+
+## Optional extras
+- **Depth in photos:** run `kit/depth.py install` once with the Python environment from the install step (99 MB, Apache 2.0). The camera then moves inside whole photos.
+- **Several openings:** ask for 2 or 3 openings for one photo reel, to test them as Instagram trial reels. To ask for them on every football reel, add `"football_openings": 3` to `rules.json`.
