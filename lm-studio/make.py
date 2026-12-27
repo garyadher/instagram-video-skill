@@ -37,7 +37,7 @@ try:
     d=voice()
     quiz=any(l.get('answer') for l in J['lines'])
     if J.get('photo_reel'):
-        top=J['max'];low=15 if top==30 else 36
+        top=J['max'];low=15 if top<40 else 36
         if str(J['voice']).startswith('service:') and top<d<=top*1.11:   # your own voice is a little slower: read slightly faster instead of asking for a new script
             for l in J['lines']:l['speed']=round(l.get('speed',1)*d/(top-.6),3)
             json.dump(J,open(D/'story.json','w'),indent=1,ensure_ascii=False);d=voice()
@@ -47,7 +47,7 @@ try:
         k=min(1.1,d/29) if d>29.8 else max(.93,d/15.8)
         for l in J['lines']:l['speed']=round(l['speed']*k,3);l['gap']=round(l['gap']/k**3,3)
         json.dump(J,open(D/'story.json','w'),indent=1,ensure_ascii=False);d=voice()
-    if d>J.get('max',30):status('failed',message=f'The narration is {d:.0f} seconds and the limit is 30. Remove about {int((d-28)*2.4)+2} words and call create_reel again.');sys.exit()
+    if d>J.get('max',30):status('failed',message=f'The narration is {d:.0f} seconds and the limit is {J.get("max",30)}. Remove about {int((d-J.get("max",30)+2)*2.4)+2} words and call create_reel again.');sys.exit()
     if d<15:status('failed',message=f'The narration is only {d:.0f} seconds. Add one or two beats and call create_reel again.');sys.exit()
     # join captions that would flash by too quickly to read
     W=json.load(open(D/'vo/words.json'));changed=False
