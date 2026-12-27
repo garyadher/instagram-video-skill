@@ -489,7 +489,7 @@ def check_photo(a,rid=None):
     for b in B:b['shots']=shots(b)
     z=a.get('pronounce') or {};z=json.loads(z) if isinstance(z,str) else z
     bad=[v for v in z.values() if own(a) and re.search(r'[A-Z]{2}|-',str(v))]
-    if bad:e.append(f'pronounce {bad}: a trained voice spells out capitals and hyphens letter by letter. Write easy whole words instead, like "Tierry Onree" for Thierry Henry.')
+    if bad:e.append(f'pronounce {bad}: a trained voice spells out capitals and hyphens letter by letter. Write easy whole words instead, like "Zhool Vairn" for Jules Verne.')
     want={q.get(f) for b in B for q in b['shots'] for f in('photo','photo2')};free=[x for x in I if x not in want and x not in gone and (PIX.LIB/f'{x}_{c[1:]}.png').exists()][-14:]
     if badge and not (BADGES/f'{badge}.png').exists():e.append(f'badge "{badge}" is not in the badges folder. There: '+(', '.join(p.stem for p in BADGES.glob('*.png')) or 'none')+'. Leave badge out, or ask the user to add the picture.')
     if not title:e.append('title is missing.')
