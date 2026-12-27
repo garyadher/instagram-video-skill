@@ -5,3 +5,10 @@ lm-studio/library/
 lm-studio/work/
 lm-studio/my-voice.json
 lm-studio/kit/cutout
+# voices are private: recordings and trained models never belong in this project
+MyVoice/
+my-voice/
+*.wav
+*.m4a
+*.flac
+*.safetensors

@@ -28,7 +28,13 @@ Ask: "Make a photo reel about Ella Fitzgerald". The model then:
 
 `length: long` gives 36 to 48 seconds, `short` gives 15 to 30. Prepared photos stay in `library/photos/`; `last-photos.jpg` there shows the latest ones. Look at it, because the model cannot see whether a photo shows the right person.
 
-**Your own voice (optional, Apple silicon).** You need a Python with `mlx-audio`, a Qwen3-TTS Base model folder, and a clear recording of yourself, 5 to 15 seconds long. Make a file `my-voice.json` in this folder:
+**Your own voice (optional).** Train or copy your voice with the [voice trainer](https://github.com/garyadher/instagram-video-skill/tree/main/voice-trainer) and keep it running. Then make a file `my-voice.json` in this folder:
+```json
+{"service": "my_voice"}
+```
+Every reel, quiz and photo reel is now read in your voice. Ask for "a studio voice" when you want one of the others, or delete the file to go back.
+
+Without the trainer, photo reels can also copy a short clip on Apple silicon. You need a Python with `mlx-audio`, a Qwen3-TTS Base model folder, and a clear recording of yourself, 5 to 15 seconds long:
 ```json
 {"python": "~/path/to/venv/bin/python", "model": "~/path/to/model", "clip": "~/path/to/me.wav", "clip_words": "Exactly the words spoken in the clip."}
 ```

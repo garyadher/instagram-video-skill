@@ -38,6 +38,9 @@ try:
     quiz=any(l.get('answer') for l in J['lines'])
     if J.get('photo_reel'):
         top=J['max'];low=15 if top==30 else 36
+        if str(J['voice']).startswith('service:') and top<d<=top*1.11:   # your own voice is a little slower: read slightly faster instead of asking for a new script
+            for l in J['lines']:l['speed']=round(l.get('speed',1)*d/(top-.6),3)
+            json.dump(J,open(D/'story.json','w'),indent=1,ensure_ascii=False);d=voice()
         if not low<=d<=top:status('failed',message=f'The narration is {d:.0f} seconds. It must be {low} to {top}. '+(f'Remove about {int((d-top+1)*3.2)+2} words' if d>top else f'Add about {int((low+2-d)*3.2)+2} words')+' and call create_photo_reel again.');sys.exit()
     if quiz and d>30:status('failed',message='The questions are too long to read aloud in 30 seconds. Shorten each one to 7 words or fewer and call create_quiz again.');sys.exit()
     if not quiz and not J.get('photo_reel') and (d>29.8 or d<15.2):

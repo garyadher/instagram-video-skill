@@ -20,8 +20,11 @@ if d.get('mcpServers',{}).get('reel-studio')!=new:
     d.setdefault('mcpServers',{})['reel-studio']=new;p.write_text(json.dumps(d,indent=2))
 print('OK      connected to LM Studio')
 if (R/'my-voice.json').exists():
-    V=json.loads((R/'my-voice.json').read_text());gone=[k for k in('python','model','clip') if not Path(V[k]).expanduser().exists()]
-    print('OK      photo reels use your own voice' if not gone else f'LATER   my-voice.json points to missing files ({", ".join(gone)}): fix them, or delete the file to use a studio voice')
+    V=json.loads((R/'my-voice.json').read_text())
+    if V.get('service'):print('OK      every reel uses your own voice (service "'+V['service']+'"). Start your voice service before making a reel, unless it starts by itself')
+    else:
+        gone=[k for k in('python','model','clip') if not V.get(k) or not Path(V[k]).expanduser().exists()]
+        print('OK      photo reels use your own voice' if not gone else f'LATER   my-voice.json points to missing files ({", ".join(gone)}): fix them, or delete the file to use a studio voice')
 f=lambda k,v:dict(key='llm.prediction.'+k,value=v)
 q=LM/'config-presets/Reel Studio.preset.json';q.parent.mkdir(exist_ok=True)
 q.write_text(json.dumps(dict(identifier='@local:reel-studio',name='Reel Studio',changed=False,operation=dict(fields=[f('systemPrompt',(R/'SYSTEM_PROMPT.md').read_text()),f('temperature',.6)]),load=dict(fields=[])),indent=2,ensure_ascii=False));print('OK      preset "Reel Studio" added')

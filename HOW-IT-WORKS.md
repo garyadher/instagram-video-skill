@@ -116,4 +116,5 @@ Voice, music, drawing and checking all happen on your computer. Nothing is uploa
 | `.../story/finish.js`, `d3.js` | Light, glow and texture; 3D objects |
 | `.../story/objects.js`, `quiz.js` | Ready-made objects and quiz scenes |
 | `lm-studio/server.py`, `make.py` | The LM Studio tools |
+| `voice-trainer/` | Optional: record, train and use your own voice, on your own computer |
 | `lm-studio/kit/photos.py`, `photo_scenes.js`, `myvoice.py` | Free photos with credits, their scenes, and one narrator in your own voice |

@@ -216,8 +216,18 @@ def check(a,rid=None):
     if a.get('mood') and a['mood'] not in MOODS+['auto']:e.append(f'mood must be auto or one of {MOODS}')
     if not e:e+=factcheck(a,good,E)
     return e,good,E
+MYVOICE=ROOT/'my-voice.json'
+def own(a):
+    """your own voice for every kind of reel, through your voice service: my-voice.json holds {"service": "NAME"}"""
+    n=load(MYVOICE,{}).get('service') if MYVOICE.exists() else None;return f'service:{n}' if n and a.get('voice')!='studio' else None
+def natural(J):
+    """your own voice keeps its real melody: no pitch or feeling effects, only a gentle change of pace"""
+    if str(J['voice']).startswith('service:'):
+        J['one_voice']=True
+        for l in J['lines']:l.pop('feel',None);l.pop('take',None);l['pitch']=0;l['speed']=round(min(1.08,max(.94,l.get('speed',1.1)/1.12)),3)
+    return J
 def story(a,B,E,keep=None):
-    look=(keep or {}).get('look') or (a['look'] if a.get('look') in LOOKS else rotate(LOOKS,'look',9));mood=a['mood'] if a.get('mood') in MOODS else (keep or {}).get('mood') or rotate(MOODS,'mood',4);voice=(keep or {}).get('voice') or rotate(VOICES,'voice',5)
+    look=(keep or {}).get('look') or (a['look'] if a.get('look') in LOOKS else rotate(LOOKS,'look',9));mood=a['mood'] if a.get('mood') in MOODS else (keep or {}).get('mood') or rotate(MOODS,'mood',4);voice=own(a) or (keep or {}).get('voice') or rotate(VOICES,'voice',5)
     slug=re.sub(r'[^a-z0-9]+','-',a['title'].lower()).strip('-')[:40] or 'reel';L=[];pit=[.3,-.6,.5,-.3,.7,-.8,.2]
     Y=lambda s:re.sub(r'\b(1[1-9]|20)\d\d\b(?!,)',lambda m:year(m) if int(m[0])<2000 else m[0],s)
     for i,b in enumerate(B):
@@ -233,7 +243,7 @@ def story(a,B,E,keep=None):
     # repair misspelled names in hashtags, using the names in the proofs and the book list
     names={re.sub(r'\W','',n).lower() for n in re.findall(r"[A-Z][\w']+(?: [A-Z][\w']+){1,2}",' '.join(str(p.get('sentence'))+'\n'+str(p.get('source_id')) for p in proofs_of(a))+'\n'+(ROOT/'my-books.txt').read_text())}
     tags=' '.join('#'+(z if z in names else (difflib.get_close_matches(z,names,1,.9) or [z])[0]) for z in dict.fromkeys(re.findall(r'#?(\w+)',tags.lower())))
-    return dict(slug=slug,voice=voice,mood=mood,tail=1.4,look=look,style=dict(cap=c,**STYLE[c],mottle=.3 if look=='mosaic' else .7,grain=.12),lines=L,caption=a['caption'].strip()+('\n\n'+tags if tags else ''),request=a)
+    return natural(dict(slug=slug,voice=voice,mood=mood,tail=1.4,look=look,style=dict(cap=c,**STYLE[c],mottle=.3 if look=='mosaic' else .7,grain=.12),lines=L,caption=a['caption'].strip()+('\n\n'+tags if tags else ''),request=a))
 def start(rid,J):
     D=WORK/rid;D.mkdir(exist_ok=True);save(D/'story.json',J);save(D/'status.json',dict(state='working',stage='starting',at=time.time()))
     env={**os.environ,'HF_HUB_OFFLINE':'1','PATH':'/opt/homebrew/bin:/usr/local/bin:'+os.environ.get('PATH','/usr/bin:/bin')}
@@ -252,7 +262,7 @@ def confirm_reel(draft_id):
     else:e,B,E=check(a)
     if e:raise Bad('Not started:\n- '+'\n- '.join(e))
     J=photo_story(a,B) if ph else quiz_story(a,B) if quiz else story(a,B,E);rid=time.strftime('%Y%m%d-%H%M%S-')+J['slug'];start(rid,J);p.unlink()
-    return f"Started. reel_id: {rid}\nLook: {J['look']}, music: {J['mood']}, voice: {J['voice']}. It takes about {'3 to 8' if ph else '1 to 3'} minutes. Now call check_reel with this reel_id."
+    return f"Started. reel_id: {rid}\nLook: {J['look']}, music: {J['mood']}, voice: {'your own voice' if str(J['voice']).startswith('service:') else J['voice']}. It takes about {'3 to 8' if ph else '1 to 3'} minutes. Now call check_reel with this reel_id."
 def change_reel(reel_id,beat=None,changes=None,ending=None,caption=None,pronounce=None):
     D=WORK/reel_id
     if not (D/'story.json').exists():raise Bad('No such reel_id. Call list_reels.')
@@ -369,7 +379,7 @@ def check_quiz(a,rid=None):
         if norm(r['phrase']) in allt and datetime.date.today().isoformat()<r['date']:e.append(f"Do not mention \"{r['phrase']}\" before {r['date']}.")
     return e,Q
 def quiz_story(a,Q,keep=None):
-    voice=(keep or {}).get('voice') or rotate(['bm_george','bf_emma','bm_fable','bf_isabella','bm_lewis'],'voice',4);slug=re.sub(r'[^a-z0-9]+','-',(a['title']+' quiz '+(a.get('subtitle') or '')).lower()).strip('-')[:44];th=a['theme'];n=len(load(MADE,[]));lv=HARD if a.get('hard') in(True,'true') else LEVELS
+    voice=own(a) or (keep or {}).get('voice') or rotate(['bm_george','bf_emma','bm_fable','bf_isabella','bm_lewis'],'voice',4);slug=re.sub(r'[^a-z0-9]+','-',(a['title']+' quiz '+(a.get('subtitle') or '')).lower()).strip('-')[:44];th=a['theme'];n=len(load(MADE,[]));lv=HARD if a.get('hard') in(True,'true') else LEVELS
     L=[dict(id='h',say='Only true fans get number five.',speed=1.2,pitch=-.2,gap=.12,cap=None,fx=[['chime',.1]])]
     for i,q in enumerate(Q):
         l=dict(id=f'q{i+1}',ask=twolines(q['question'].strip()),answer=str(q['answer']).strip().upper(),level=lv[i],room=q['room'],object=q['object'],speed=[1.22,1.18,1.2,1.16,1.19][i],pitch=[.5,.1,-.2,-.5,-.9][i],cap=None,music=[.7,.7,.7,.6,.4][i])
@@ -380,7 +390,7 @@ def quiz_story(a,Q,keep=None):
         L.append(l)
     L.append(dict(id='o',say='',hold=1.0,speed=1.1,pitch=.5,cap=None,fx=[['chime',.1],['pop',.5]]))
     tags=a.get('hashtags') or '';tags=' '.join(tags) if isinstance(tags,list) else tags;tags=' '.join(dict.fromkeys('#'+z for z in re.findall(r'#?(\w+)',tags.lower())))
-    return dict(slug=slug,voice=voice,mood=QMOOD[th],key=n%3,tail=.55,look='quiz-'+th,quiz=dict(theme=th,title=a['title'].strip().upper(),sub=(a.get('subtitle') or 'THE BOOK QUIZ').upper(),hook=['Only true fans','get number 5'],room=Q[0]['room'],object=a.get('cover_object') if a.get('cover_object') in ALLOB else 'open_book',next='Send this to a real fan',mix=n%6,tone=1+n%5),style=dict(cap='serif',mottle=.6,grain=.12,punch=.05),lines=L,caption=a['caption'].strip()+('\n\n'+tags if tags else ''),request=a)
+    return natural(dict(slug=slug,voice=voice,mood=QMOOD[th],key=n%3,tail=.55,look='quiz-'+th,quiz=dict(theme=th,title=a['title'].strip().upper(),sub=(a.get('subtitle') or 'THE BOOK QUIZ').upper(),hook=['Only true fans','get number 5'],room=Q[0]['room'],object=a.get('cover_object') if a.get('cover_object') in ALLOB else 'open_book',next='Send this to a real fan',mix=n%6,tone=1+n%5),style=dict(cap='serif',mottle=.6,grain=.12,punch=.05),lines=L,caption=a['caption'].strip()+('\n\n'+tags if tags else ''),request=a))
 def create_quiz(**a):
     e,Q=check_quiz(a)
     if e:raise Bad('Not started. Fix these and call create_quiz again with everything:\n- '+'\n- '.join(e))
@@ -391,7 +401,6 @@ sys.path.insert(0,str(KIT));import photos as PIX
 PSC={'name':'their name huge, the cutout rising in front: big, photo (good first picture)','portrait':'cutout on the team colour with big words: big, photo','number':'a giant number or year behind the cutout: big, photo','wall':'spray paint hits a brick wall: big','place':'a full photo of a town or stadium, not cut out: photo, big','chase':'cutout sprinting after a ball, with speed lines: photo, big','spotlight':'the light moves from one person to another: photo, photo2, big','closeup':'dark close-up with a quiet sentence: photo, big','polaroid':'a taped snapshot: photo, big','counter':'a number counts up to big: big (digits), photo','bars':'bars that compare numbers: rows, big','goal':'a ball flies into the net; flip=true for an overhead kick: big','trophy':'a spinning gold cup: big, and years for up to 3 titles','card':'a red or yellow card: big, color, photo','fire':'cutout in flames: photo, big','heart':'a beating heart: big','words':'only huge words: big','finale':'last picture: heart, cutout and a closing sentence: photo, big'}
 NEEDP={'name','portrait','number','place','chase','spotlight','closeup','polaroid','counter','card','fire','finale'};BALL={'chase','goal','card'};PMOOD=['low','deep','hope','wonder','drive','epic','joy','gramophone']
 SFX={'name':'hit','portrait':'hit','number':'stamp','wall':'stamp','place':'whoosh','chase':'whoosh','spotlight':'chime','closeup':'heart','polaroid':'paper','counter':'roll','bars':'tick','goal':'hit','trophy':'chime','card':'stamp','fire':'fire','heart':'heart','words':'stamp','finale':'heart'}
-MYVOICE=ROOT/'my-voice.json'
 def find_photos(name,about=''):
     try:R=PIX.find(name,about)
     except PIX.PhotoError as x:raise Bad(str(x))
@@ -505,7 +514,7 @@ def check_photo(a,rid=None):
         if sum(deep)<3:e.append(f'Only {sum(deep)} facts are little known. Use at least 3 from deeper in the source.')
     return e,B
 def photo_story(a,B,keep=None):
-    c=color(a.get('color'));slug=re.sub(r'[^a-z0-9]+','-',a['title'].lower()).strip('-')[:44] or 'reel';N=len(B);P={};L=[];mine=MYVOICE.exists() and a.get('voice')!='studio';Y=lambda s:re.sub(r'\b(1[1-9]|20)\d\d\b(?!,)',lambda m:year(m) if int(m[0])<2000 else m[0],s)
+    c=color(a.get('color'));slug=re.sub(r'[^a-z0-9]+','-',a['title'].lower()).strip('-')[:44] or 'reel';N=len(B);P={};L=[];mine=MYVOICE.exists() and a.get('voice')!='studio' and not own(a);Y=lambda s:re.sub(r'\b(1[1-9]|20)\d\d\b(?!,)',lambda m:year(m) if int(m[0])<2000 else m[0],s)
     arc=lambda i:'low' if i==0 else 'joy' if i==N-1 else ['drive','deep','epic','drive','wonder','low','hope','epic'][min(7,int((i-1)*8/max(1,N-2)))]
     say_as=a.get('pronounce') or {};say_as=json.loads(say_as) if isinstance(say_as,str) else say_as
     def spoken(t):
@@ -521,7 +530,7 @@ def photo_story(a,B,keep=None):
         fx=[[SFX[q['scene']],q.get('on_word') or q.get('from_word') or .1] for q in S];m=b.get('music') or arc(i)
         L.append(dict(id=f'b{i+1}',say=b['say'].strip(),speak=spoken(b['say'].strip()),speed=1.0,pitch=0,gap=.26 if i in(1,N//2) else .16,cap=captions(b['say'],b.get('highlight')),mood=m,music={'low':.4,'deep':.5}.get(m,.6),fx=fx,shots=S))
     used=[k.split('_')[0] for k in P];tags=a.get('hashtags') or '';tags=' '.join(tags) if isinstance(tags,list) else tags;tags=' '.join(dict.fromkeys('#'+z for z in re.findall(r'#?(\w+)',tags.lower())))
-    return dict(slug=slug,photo_reel=True,one_voice=True,max=30 if a.get('length')=='short' else 48,voice='my own voice' if mine else (keep or {}).get('voice') or 'bm_george',mine=mine,mood='low',look='photo '+c,tail=.85,colors=dict(accent=c,key='#ffd23f'),photos={k:'photos/'+v for k,v in P.items()},style=dict(finish=dict(look='film',glow=.3,relief=.06,fringe=.15,pool=.12,warm=.25,vig=.35),cap='seam',punch=.04,ink='#ffffff',key='#ffffff',edge='#000000',y=962,grain=.09,mottle=0),lines=L,caption=a['caption'].strip()+'\n\n'+PIX.credits(used)+('\n\n'+tags if tags else ''),request=a)
+    return dict(slug=slug,photo_reel=True,one_voice=True,max=30 if a.get('length')=='short' else 48,voice='my own voice' if mine else own(a) or (keep or {}).get('voice') or 'bm_george',mine=mine,mood='low',look='photo '+c,tail=.85,colors=dict(accent=c,key='#ffd23f'),photos={k:'photos/'+v for k,v in P.items()},style=dict(finish=dict(look='film',glow=.3,relief=.06,fringe=.15,pool=.12,warm=.25,vig=.35),cap='seam',punch=.04,ink='#ffffff',key='#ffffff',edge='#000000',y=962,grain=.09,mottle=0),lines=L,caption=a['caption'].strip()+'\n\n'+PIX.credits(used)+('\n\n'+tags if tags else ''),request=a)
 def create_photo_reel(**a):
     e,B=check_photo(a)
     if e:raise Bad('Not started. Fix these and call create_photo_reel again with everything:\n- '+'\n- '.join(e))
@@ -552,8 +561,8 @@ pbeat=O(dict(say=s('Full, natural sentences. 4 to 22 words.'),highlight=s('One o
 TOOLS=[('get_started','Call this first, once per conversation. Gives the rules, scenes, objects, the books to choose from and the reels already made.',O({},[]),get_started),
 ('search_facts','Search Wikipedia and free classic books for a story or fact.',O(dict(query=s('A few words, such as: Jane Austen first rejection')),['query']),search_facts),
 ('read_source','Read the exact sentences in a source. Use this before writing any fact.',O(dict(source_id=s('Copied from search_facts, such as book:1522 or wiki:Jane Austen'),find=s('A few words to find inside it')),['source_id','find']),read_source),
-('create_reel','Submit the script. It is checked and comes back with a fact check and a draft_id. Then call confirm_reel.',O(dict(title=s('Short title of the story'),beats=dict(type='array',items=beat,description='7 to 9 beats, in order'),ending=O(dict(say_a=s('First choice, spoken as a question'),label_a=s('One word'),object_a=s('Object name'),say_b=s('Second choice, spoken, such as: Or genius?'),label_b=s('One word'),object_b=s('Object name')),['say_a','label_a','object_a','say_b','label_b','object_b']),proofs=dict(type='array',description='2 to 6 exact sentences from read_source. Every fact in the script needs one.',items=O(dict(source_id=s('Source'),sentence=s('Exact sentence')),['source_id','sentence'])),caption=s('Instagram caption: 2 or 3 sentences and a question'),hashtags=s('8 to 12 hashtags in one string'),look=s('auto, or an art style',enum=['auto']+LOOKS),mood=s('auto, or a music mood',enum=['auto']+MOODS)),['title','beats','ending','proofs','caption']),create_reel),
-('create_quiz','Submit a book quiz: 5 questions that get harder. It is checked and comes back with a draft_id. Then call confirm_reel.',O(dict(title=s('Book or author, such as Sherlock Holmes'),subtitle=s('Such as: The Baker Street quiz'),theme=s('Look',enum=list(THEMES)),hard=dict(type='boolean',description='true for a quiz that starts tricky'),cover_object=s('Object for the opening picture'),questions=dict(type='array',description='Exactly 5, easiest first',items=O(dict(question=s('3 to 8 words, ends with ?'),answer=s('Short answer'),room=s('Background',enum=list(ROOMS)),object=s('Object shown while people think. It must not show the answer'),reveal=s('Object it turns into when the answer appears'),proof=dict(type='integer',description='Number of the sentence in proofs that contains the answer')),['question','answer','room','object','proof'])),proofs=dict(type='array',description='Exact sentences from read_source',items=O(dict(source_id=s('Source'),sentence=s('Exact sentence')),['source_id','sentence'])),caption=s('2 or 3 sentences. Ask people to comment their score'),hashtags=s('8 to 12 hashtags in one string')),['title','theme','questions','proofs','caption']),create_quiz),
+('create_reel','Submit the script. It is checked and comes back with a fact check and a draft_id. Then call confirm_reel.',O(dict(title=s('Short title of the story'),voice=s('Leave out for the user\'s usual narrator. studio = a studio voice, only if the user asks',enum=['mine','studio']),beats=dict(type='array',items=beat,description='7 to 9 beats, in order'),ending=O(dict(say_a=s('First choice, spoken as a question'),label_a=s('One word'),object_a=s('Object name'),say_b=s('Second choice, spoken, such as: Or genius?'),label_b=s('One word'),object_b=s('Object name')),['say_a','label_a','object_a','say_b','label_b','object_b']),proofs=dict(type='array',description='2 to 6 exact sentences from read_source. Every fact in the script needs one.',items=O(dict(source_id=s('Source'),sentence=s('Exact sentence')),['source_id','sentence'])),caption=s('Instagram caption: 2 or 3 sentences and a question'),hashtags=s('8 to 12 hashtags in one string'),look=s('auto, or an art style',enum=['auto']+LOOKS),mood=s('auto, or a music mood',enum=['auto']+MOODS)),['title','beats','ending','proofs','caption']),create_reel),
+('create_quiz','Submit a book quiz: 5 questions that get harder. It is checked and comes back with a draft_id. Then call confirm_reel.',O(dict(title=s('Book or author, such as Sherlock Holmes'),voice=s('Leave out for the user\'s usual narrator. studio = a studio voice, only if the user asks',enum=['mine','studio']),subtitle=s('Such as: The Baker Street quiz'),theme=s('Look',enum=list(THEMES)),hard=dict(type='boolean',description='true for a quiz that starts tricky'),cover_object=s('Object for the opening picture'),questions=dict(type='array',description='Exactly 5, easiest first',items=O(dict(question=s('3 to 8 words, ends with ?'),answer=s('Short answer'),room=s('Background',enum=list(ROOMS)),object=s('Object shown while people think. It must not show the answer'),reveal=s('Object it turns into when the answer appears'),proof=dict(type='integer',description='Number of the sentence in proofs that contains the answer')),['question','answer','room','object','proof'])),proofs=dict(type='array',description='Exact sentences from read_source',items=O(dict(source_id=s('Source'),sentence=s('Exact sentence')),['source_id','sentence'])),caption=s('2 or 3 sentences. Ask people to comment their score'),hashtags=s('8 to 12 hashtags in one string')),['title','theme','questions','proofs','caption']),create_quiz),
 ('find_photos','Find free, legal photos of a real person or place on Wikimedia Commons, with date, author and licence.',O(dict(name=s('Exact name, such as Ella Fitzgerald or Carnegie Hall'),about=s('Words that should come first, such as: 1954 concert')),['name']),find_photos),
 ('prepare_photos','Download up to 6 photos, remove the background and keep only one colour. Use the same color as in create_photo_reel.',O(dict(ids=dict(type='array',items=dict(type='string'),description='Photo ids from find_photos'),color_name=s('Team or theme colour, such as red')),['ids']),prepare_photos),
 ('create_photo_reel','Submit a reel about a real person, told with photos and one narrator. It is checked and comes back with a fact check, a photo check and a draft_id. Then call confirm_reel.',O(dict(title=s('Short title'),length=s('long = 40 to 48 seconds, 118 to 152 words, 10 to 13 beats. short = 15 to 30 seconds, 50 to 92 words, 6 to 9 beats',enum=['long','short']),color=s('Team or theme colour, the same as in prepare_photos'),pronounce=dict(type='object',description='Foreign or difficult names and how they sound in plain English letters, such as {"Siobhan":"Shivawn"}. The captions keep the real spelling'),voice=s('Leave out to use my-voice.json when it is set up',enum=['mine','studio']),beats=dict(type='array',items=pbeat),proofs=dict(type='array',description='Exact sentences from read_source',items=O(dict(source_id=s('Source'),sentence=s('Exact sentence')),['source_id','sentence'])),caption=s('2 or 3 sentences and a question. Photo credits are added for you'),hashtags=s('5 to 12 hashtags in one string')),['title','length','color','beats','proofs','caption']),create_photo_reel),

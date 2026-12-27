@@ -33,6 +33,10 @@ You don't need Seedance or another AI video generator, a stock library, a voice 
 
 You do need an AI app that can run things on your computer, or the included [LM Studio version](lm-studio/README.md), which uses a free model running on your own machine.
 
+## Use your own voice
+
+The [voice trainer](voice-trainer/README.md) teaches your computer to speak like you. Read lines aloud on a simple page, press Train, and your videos are read in your voice. It runs on your computer, and your recordings never leave it.
+
 ## What it makes
 
 | | |
