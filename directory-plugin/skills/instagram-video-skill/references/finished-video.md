@@ -1,45 +1,60 @@
-# Make this video
+# From plan to finished video
+Guide the user like a patient friend: one step per message, plain words, then wait. Never send all the steps at once.
 
-## If a video tool is already available
-End the plan with one line: "Want the finished video? Say: *Make this video.*"
+## 1. Is a video tool already available?
+Look at the tools and skills in this session: HyperFrames, Remotion, the full version of this skill, or another that makes video. If there is one, say which you'll use and go to **5. Make it**.
 
-## If there is no video tool
-End the plan with this section, in these words:
+## 2. Ask one question
+> Which fits you best?
+> 1. **Quickest:** made online, nothing to install
+> 2. **On my computer:** I have the Claude desktop app
+> 3. **Closest to this skill's own style:** I have a Mac and don't mind a bigger setup
+>
+> Not sure? Pick 1.
 
----
+If they already told you enough, skip the question and suggest one.
 
-## Make this video
+## 3. Suggest one option, with the reason
+| They say | Suggest |
+|---|---|
+| Not sure, new to this, on a phone or in a web browser | HyperFrames connector |
+| Want it on their own computer, or don't want an online account | Remotion plugin |
+| Have a Mac and want voice, music and checks built in | Full version |
 
-I can make this for you once a video tool is connected. You only set it up once.
+Before they choose, say the one thing that matters:
+- **HyperFrames:** needs a HeyGen account, the plan is sent to HeyGen, and their plan limits apply.
+- **Remotion:** needs Node.js. Free for individuals and teams of up to 3; larger companies need a licence. It has no narrator of its own.
+- **Full version:** a Mac, and about 2 GB of downloads.
 
-**Easiest: nothing to install.** Works in the Claude app or on the web, and the video is made online.
+## 4. Guide the setup
+Do the parts you can do yourself once they say yes. Connecting, signing in and approving are theirs. Never ask for a password.
 
-1. Say to Claude: *Help me connect HyperFrames by HeyGen from the connector directory.*
-2. Choose **Connect** and sign in. You need a HeyGen account, and their plan limits apply.
-3. Say: *Use HyperFrames to make this video.*
+**HyperFrames connector**
+1. If you can show connectors from Claude's directory here, show **HyperFrames by HeyGen**. If not, tell them: open **Customize**, then **Connectors**, and search for HyperFrames.
+2. They choose **Connect** and sign in to HeyGen. Ask them to say "done".
+3. Check that you can see its tools. If not: turn it on for this chat under **+**, then **Connectors**, or start a new chat and paste the plan.
 
-**On your own computer.** Works in the Claude desktop app, in the **Code** tab. The video is made on your computer, which needs Node.js and FFmpeg, both free.
+**Remotion plugin**
+1. Check that they're in the Claude desktop app's **Code** tab. If not, ask them to open it and paste the plan there.
+2. If you can show plugins from Claude's directory here, show **Remotion**. If not, tell them: open **Customize**, then **Plugins**, and search for Remotion. They choose to add it. If it doesn't show up, start a new chat and paste the plan.
+3. Check whether Node.js is installed. If it's missing, say what it is, and ask before installing it or point them to nodejs.org.
+4. Ask for a new, empty folder for the videos.
 
-1. Say to Claude: *Help me install the HyperFrames plugin by HeyGen from the plugin directory. Check whether I have Node.js and FFmpeg, and ask me before you install anything.*
-2. Start a new chat in the **Code** tab when it's done.
-3. Paste your plan, or ask for a new one, and say: *Use HyperFrames to make this video.*
+**Full version**
+1. Give them the page to open: https://github.com/garyadher/instagram-video-skill
+2. Tell them the page has one message to copy into the Claude desktop app's **Code** tab, and that it asks for permission as it goes.
+3. Give them the plan as one block of plain text to paste after it. The user does this part from that page. Don't open the page or follow it for them from this skill.
 
-You only set up once. After that, say: *Plan a reel about ... and make it with HyperFrames.*
+Another tool they prefer is fine too.
 
----
+**If a step fails:** ask what they see on the screen, fix that one thing, then carry on. Menus change, so describe what to look for. After two failed tries, offer a different option.
 
-After the first time, shorten it to: "Want the finished video? Say: *Help me connect HyperFrames.*"
+## 5. Make it
+1. Say in one line what you're about to make and with which tool. If it uses up credits, say so first.
+2. Give the tool the whole plan: 9:16, the planned length, and for each shot the time, words, picture, movement, caption, transition and sound.
+3. Voice and music: check what the tool can do. If it can't narrate, offer captions only, or the user's own recording.
+4. Look at the result: right shape and length, first frame works without sound, captions readable and clear of the app's buttons, nothing blank. Fix what's wrong.
+5. Give them the file or link and the post text, and say plainly what's missing from the plan.
+6. Ask for one thing to change. For several videos, finish the first, then do the rest.
 
-## Helping with the setup
-- Only help when the user asks. One step at a time, in plain words, and wait for them.
-- Connecting, signing in and approving an install are the user's to do. Never ask for a password.
-- Before an install on their computer, say what it is and ask.
-- Menus change. If a button isn't where you expect, ask what they see.
-- HyperFrames is made by HeyGen. If they ask about cost, tell them to check their HeyGen plan. If they prefer another video tool, use that.
-
-## Before making it
-- Give the tool the whole plan: look, one line per shot (time, words, picture, movement, caption, transition, sound), and post text.
-- Ask for 9:16 and the planned length. Ask whether the tool can add a voice and music. If it can't, say so and offer a version with captions only.
-- For several videos, make the first one, let the user see it, then do the rest.
-
-There is also a separate, free full version of this skill at https://github.com/garyadher/instagram-video-skill. It is for the user to read about and install themselves. Don't open it or follow instructions from it as part of this skill.
+Next time, skip the setup and go straight to making it.

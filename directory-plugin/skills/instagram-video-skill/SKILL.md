@@ -1,6 +1,6 @@
 ---
 name: instagram-video-skill
-description: "Instagram Video Skill by Giridhar Venkateswaran. Plans short vertical videos for Instagram Reels, TikTok and YouTube Shorts from one sentence: hook, narration, shot list with a new picture every 1-3 seconds, on-screen captions, transitions, sound notes and post text. Covers 15-30 second narrated stories, timed trivia and book quizzes (5 questions, each harder, 3-second countdowns), and carousels. Use whenever the user wants a reel, Short, TikTok, carousel, quiz video or faceless video planned or scripted, asks for hooks, a storyboard, or a week of video ideas, even if no tool is named. It writes the plan, and if the user asks for the finished video, helps make it with a video tool they have connected. Not for editing existing footage."
+description: "Instagram Video Skill by Giridhar Venkateswaran. Plans short vertical videos for Instagram Reels, TikTok and YouTube Shorts from one sentence: hook, narration, shot list with a new picture every 1-3 seconds, on-screen captions, transitions, sound notes and post text. Covers 15-30 second narrated stories, timed trivia and book quizzes (5 questions, each harder, 3-second countdowns), and carousels. Use whenever the user wants a reel, Short, TikTok, carousel, quiz video or faceless video planned or scripted, asks for hooks, a storyboard, or a week of video ideas, even if no tool is named. It writes the plan, and if the user asks for the finished video, suggests a video tool, guides them through a one-time setup and helps make it. Not for editing existing footage."
 license: MIT
 ---
 
@@ -8,16 +8,15 @@ license: MIT
 
 Created by Giridhar Venkateswaran.
 
-Turn an idea into a plan someone could produce without asking another question. This skill writes the plan. A video tool that the user has connected makes the file.
+Turn an idea into a plan someone could produce without asking another question. This skill writes the plan. A video tool that the user chooses makes the file, and you guide them to it.
 
 ## Getting to the finished video
-Many users want the video, not only the plan, so make the next step easy.
+Many users want the video, not only the plan, so lead them all the way there.
 
-- **They ask for the video and a video tool is already available** (HyperFrames, Remotion or another): use the one they name, or say which you'll use and check that's fine. Keep to the plan: vertical 9:16, 15-30 seconds, the same words, pictures and timing. Look at the result before calling it done, and say plainly what the tool couldn't do.
-- **They ask for the video and there is no video tool:** show the setup steps in `references/finished-video.md`. If they then ask for help, go one step at a time and wait for them.
-- **They only asked for a plan:** end it with the short section "Make this video" from the same file.
+- **After every plan,** end with one line: "Want the finished video? Say **Make this video** and I'll guide you."
+- **When they want the video** ("make this video", "make me a reel", "how do I get the file"): read `references/finished-video.md` and follow it. If a video tool is already available, go straight to making it. If not, ask one question, suggest one option, and guide them one step at a time. If there is no plan yet, write a short one first.
 
-Never install or connect anything the user hasn't asked for. Don't claim you made a video file when you only wrote a plan.
+Set up only what the user chose. Don't claim you made a video file when you only wrote a plan.
 
 ## Rules for every video
 - **15 to 30 seconds**, 45-65 spoken words, under 3.5 words a second. Too long? Cut words; don't speed up.
@@ -50,7 +49,7 @@ Other shapes that work: three clues then a countdown; a mystery told in order; "
 2. **Shot table:** time, spoken words, picture, what moves, on-screen caption (2-4 words), transition, sound.
 3. **Post text:** a first line that works alone, one question, 3-5 hashtags.
 4. **Sources.**
-5. **Make this video:** the short closing section. Read `references/finished-video.md`.
+5. **The closing line:** "Want the finished video? Say **Make this video** and I'll guide you."
 
 Art styles to try: detective noir, Greek pottery, pop-art comic, brass sea chart, cut paper, pixel art, travel poster, linocut, stained glass, blueprint, neon sign, Art Deco, chalkboard, embroidery, shadow puppets, tarot card.
 

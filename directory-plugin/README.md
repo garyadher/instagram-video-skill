@@ -6,25 +6,25 @@ Give Claude one sentence and get a complete plan for a 15-30 second vertical vid
 
 ## Make the finished video
 
-This plugin writes the plan. To have Claude make the video too, connect a video tool once. Claude can walk you through it, on your own Claude account.
+Say this to Claude:
 
-**Easiest: nothing to install.** Works in the Claude app or on the web, and the video is made online.
+> **Make this video**
 
-1. Say to Claude: *Help me connect HyperFrames by HeyGen from the connector directory.*
-2. Choose **Connect** and sign in. You need a HeyGen account, and their plan limits apply.
-3. Say: *Use HyperFrames to make this video.*
+Claude asks what you're using, suggests one of these, and guides you through a one-time setup, one step at a time.
 
-**On your own computer.** Works in the Claude desktop app, in the **Code** tab. The video is made on your computer, which needs Node.js and FFmpeg, both free.
+| | Best for | You need | Where the video is made |
+|---|---|---|---|
+| **1. HyperFrames connector** (suggested for most people) | The quickest start | A HeyGen account; their plan limits apply | Online |
+| **2. Remotion plugin** | Making videos on your own computer | The Claude desktop app and Node.js. Free for individuals and teams of up to 3; larger companies need a licence | Your computer |
+| **3. Full version of this skill** | Results closest to this skill's own examples, with voice, music and quality checks | A Mac, a coding app such as the Claude desktop app, and about 2 GB of space | Your computer |
 
-1. Say to Claude: *Help me install the HyperFrames plugin by HeyGen from the plugin directory. Check whether I have Node.js and FFmpeg, and ask me before you install anything.*
-2. Start a new chat in the **Code** tab when it's done.
-3. Paste your plan, or ask for a new one, and say: *Use HyperFrames to make this video.*
+Options 1 and 2 are in Claude's own directory, so Claude can help you find and add them. Option 3 is a separate, free download: [read about it on GitHub](https://github.com/garyadher/instagram-video-skill) and install it from there.
 
-You only set up once. After that, say: *Plan a reel about ... and make it with HyperFrames.*
+After the first time, just say: *Plan a reel about ... and make the video.*
 
-Stuck? Say: *It didn't work. Help me fix the HyperFrames setup.*
+Stuck? Say: *The setup didn't work. Help me fix it.*
 
-HyperFrames is made by HeyGen, not by this plugin's author. If you already use another video tool with Claude, such as Remotion, name that one instead. There is also a separate, free [full version of this skill on GitHub](https://github.com/garyadher/instagram-video-skill) with its own voice, music and drawing tools, which you can read about and install yourself.
+HyperFrames is made by HeyGen and Remotion by Remotion, not by this plugin's author. If you already use another video tool with Claude, name that one instead.
 
 ## What it plans
 
