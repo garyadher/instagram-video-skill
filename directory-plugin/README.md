@@ -4,27 +4,12 @@ Unofficial: made independently by Giridhar Venkateswaran. Not affiliated with or
 
 Give Claude one sentence and get a complete plan for a 15-30 second vertical video: the hook, the narration, a new picture every one to three seconds, captions, transitions, sound notes and the post text. It works for Instagram Reels, TikTok and YouTube Shorts.
 
-## Make the finished video
+## From plan to video
 
-Say this to Claude:
+This plugin writes the plan. It does not make a video file by itself, and it does not download or install anything.
 
-> **Make this video**
-
-Claude asks what you're using, suggests one of these, and guides you through a one-time setup, one step at a time.
-
-| | Best for | You need | Where the video is made |
-|---|---|---|---|
-| **1. HyperFrames connector** (suggested for most people) | The quickest start | A HeyGen account; their plan limits apply | Online |
-| **2. Remotion plugin** | Making videos on your own computer | The Claude desktop app and Node.js. Free for individuals and teams of up to 3; larger companies need a licence | Your computer |
-| **3. Full version of this skill** | Results closest to this skill's own examples, with voice, music and quality checks | A Mac, a coding app such as the Claude desktop app, and about 2 GB of space | Your computer |
-
-Options 1 and 2 are in Claude's own directory, so Claude can help you find and add them. Option 3 is a separate, free download: [read about it on GitHub](https://github.com/garyadher/instagram-video-skill) and install it from there.
-
-After the first time, just say: *Plan a reel about ... and make the video.*
-
-Stuck? Say: *The setup didn't work. Help me fix it.*
-
-HyperFrames is made by HeyGen and Remotion by Remotion, not by this plugin's author. If you already use another video tool with Claude, name that one instead.
+- **Already use a video tool with Claude?** Say *Make this video*, and Claude passes the plan to that tool and checks the result against the plan.
+- **Don't have one?** The plan is ready to film, or to use in any video app. There is also a [guide on GitHub](https://github.com/garyadher/instagram-video-skill/blob/main/MAKE-YOUR-VIDEO.md) to the ways of making the finished video, including a separate, free full version of this skill.
 
 ## What it plans
 

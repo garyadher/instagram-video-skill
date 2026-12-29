@@ -1,8 +1,8 @@
 {
   "name": "instagram-video-skill",
   "displayName": "Instagram Video Skill by Giridhar Venkateswaran",
-  "version": "1.2.0",
-  "description": "Plan 15-30 second Instagram Reels, TikToks, Shorts, timed quizzes and carousels from one sentence: hook, narration, shot list, captions, sound notes and post text. Then say Make this video, and Claude suggests the right video tool for you and guides you through a one-time setup, step by step. By Giridhar Venkateswaran.",
+  "version": "1.2.1",
+  "description": "Plan 15-30 second Instagram Reels, TikToks, Shorts, timed quizzes and carousels from one sentence: hook, narration, shot list, captions, sound notes and post text. Text-only: it writes the plan, and if you already use a video tool with Claude, it helps turn the plan into the video. By Giridhar Venkateswaran.",
   "author": {
     "name": "Giridhar Venkateswaran"
   },

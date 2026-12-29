@@ -25,6 +25,8 @@ My video: a Sherlock Holmes quiz with 5 questions that get harder
 
 **3.** Say yes when it asks for permission. The first time downloads about 2 GB. After that, just ask: *Make me a video about ...*
 
+Not sure this is for you, or want something with nothing to install? [MAKE-YOUR-VIDEO.md](MAKE-YOUR-VIDEO.md) compares three ways to make the video and walks you through each one.
+
 Stuck, or already have a plan? See [START-HERE.md](START-HERE.md). It also has a **step-by-step LM Studio guide for beginners**.
 
 ## No paid video tools
