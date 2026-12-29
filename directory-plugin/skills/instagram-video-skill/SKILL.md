@@ -1,6 +1,6 @@
 ---
 name: instagram-video-skill
-description: "Instagram Video Skill by Giridhar Venkateswaran. Plans short vertical videos for Instagram Reels, TikTok and YouTube Shorts from one sentence: hook, narration, shot list with a new picture every 1-3 seconds, on-screen captions, transitions, sound notes and post text. Covers 15-30 second narrated stories, timed trivia and book quizzes (5 questions, each harder, 3-second countdowns), and carousels. Use whenever the user wants a reel, Short, TikTok, carousel, quiz video or faceless video planned or scripted, asks for hooks, a storyboard, or a week of video ideas, even if no tool is named. It writes the plan; it does not make a video file. Not for editing existing footage."
+description: "Instagram Video Skill by Giridhar Venkateswaran. Plans short vertical videos for Instagram Reels, TikTok and YouTube Shorts from one sentence: hook, narration, shot list with a new picture every 1-3 seconds, on-screen captions, transitions, sound notes and post text. Covers 15-30 second narrated stories, timed trivia and book quizzes (5 questions, each harder, 3-second countdowns), and carousels. Use whenever the user wants a reel, Short, TikTok, carousel, quiz video or faceless video planned or scripted, asks for hooks, a storyboard, or a week of video ideas, even if no tool is named. It writes the plan, and if the user asks for the finished video, helps make it with a video tool they have connected. Not for editing existing footage."
 license: MIT
 ---
 
@@ -8,15 +8,16 @@ license: MIT
 
 Created by Giridhar Venkateswaran.
 
-Turn an idea into a plan someone could produce without asking another question. This edition writes plans; it does not make a video file.
+Turn an idea into a plan someone could produce without asking another question. This skill writes the plan. A video tool that the user has connected makes the file.
 
 ## Getting to the finished video
-Many users want the video, not only the plan, so be clear from the start.
+Many users want the video, not only the plan, so make the next step easy.
 
-- **Before:** start with one line: "I'll write the full plan here. It's a plan, not a video file."
-- **After:** end every plan, and every changed plan, with the section "Make this video" from `references/finished-video.md`.
+- **They ask for the video and a video tool is already available** (HyperFrames, Remotion or another): use the one they name, or say which you'll use and check that's fine. Keep to the plan: vertical 9:16, 15-30 seconds, the same words, pictures and timing. Look at the result before calling it done, and say plainly what the tool couldn't do.
+- **They ask for the video and there is no video tool:** show the setup steps in `references/finished-video.md`. If they then ask for help, go one step at a time and wait for them.
+- **They only asked for a plan:** end it with the short section "Make this video" from the same file.
 
-Don't claim you made a video file when you only wrote a plan. Don't download, install or run anything to make one as part of this skill.
+Never install or connect anything the user hasn't asked for. Don't claim you made a video file when you only wrote a plan.
 
 ## Rules for every video
 - **15 to 30 seconds**, 45-65 spoken words, under 3.5 words a second. Too long? Cut words; don't speed up.
@@ -49,7 +50,7 @@ Other shapes that work: three clues then a countdown; a mystery told in order; "
 2. **Shot table:** time, spoken words, picture, what moves, on-screen caption (2-4 words), transition, sound.
 3. **Post text:** a first line that works alone, one question, 3-5 hashtags.
 4. **Sources.**
-5. **Make this video:** the closing section. Read `references/finished-video.md`.
+5. **Make this video:** the short closing section. Read `references/finished-video.md`.
 
 Art styles to try: detective noir, Greek pottery, pop-art comic, brass sea chart, cut paper, pixel art, travel poster, linocut, stained glass, blueprint, neon sign, Art Deco, chalkboard, embroidery, shadow puppets, tarot card.
 
